@@ -307,6 +307,9 @@ function studio(){
  box(1.1,7,12.5,3,4,2,3.5);box(1.1,7,12.5,3,-4,2,3.5);     // front corner verticals
  box(1.1,7,-12.5,3,4,2,3);box(1.1,7,-12.5,3,-4,2,3);       // rear corner verticals
  box(10,.3,-12.5,.6,0,1,2.5,'#8b5cf6');                    // faint brand-violet kicker
+ // Bright floor beside the car: the wheels face sideways and the camera looks down on them, so the
+ // spokes mirror this floor. Without it the rims reflect a dark room and look almost black.
+ for(const z of[7.5,-7.5]){const f=new THREE.Mesh(pl,new THREE.MeshBasicMaterial({color:new THREE.Color('#d9d4cc').multiplyScalar(.7)}));f.scale.set(16,7,1);f.rotation.x=-Math.PI/2;f.position.set(0,-1.44,z);s.add(f)}
  return s;
 }
 scene.environment=pm.fromScene(studio(),.015).texture;
