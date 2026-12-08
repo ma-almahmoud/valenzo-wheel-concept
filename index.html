@@ -215,7 +215,7 @@ const FIN=[
 const SIZES=[{in:19,t:'295/35 R19',w:103},{in:20,t:'305/30 R20',w:92},{in:21,t:'315/25 R21',w:79}];
 const by=a=>Object.fromEntries(a.map(x=>[x.id??x.in,x]));
 const CAR_BY=by(CARS),DES_BY=by(DES),FIN_BY=by(FIN),SIZE_BY=by(SIZES);
-const KEY='valenzo-cfg-v2';
+const KEY='valenzo-cfg-v1';
 const loadSaved=()=>{try{const o=JSON.parse(localStorage.getItem(KEY)||'{}');return o&&typeof o==='object'?o:{}}catch(e){return {}}};
 const sv=loadSaved();
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
