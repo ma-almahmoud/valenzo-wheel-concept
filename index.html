@@ -49,6 +49,11 @@ html[lang=ar] h1{font:700 clamp(26px,3.2vw,40px)/1.2 "IBM Plex Sans Arabic",sans
 .chip{all:unset;box-sizing:border-box;cursor:pointer;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--panel);font-size:14px;display:inline-flex;align-items:center;gap:8px}
 .chip[aria-pressed=true]{border-color:var(--vio);color:#fff;background:#1c1530}
 .chip.spin{margin-inline-start:auto}
+.lightsw{position:absolute;top:10px;inset-inline-end:10px;z-index:2;display:flex;padding:3px;gap:2px;border-radius:999px;background:#0b0a0fcc;border:1px solid var(--line)}
+.lightsw button{all:unset;cursor:pointer;min-height:34px;padding:0 13px;border-radius:999px;font-size:13px;color:var(--mute);display:inline-flex;align-items:center}
+.lightsw button[aria-pressed=true]{background:#2a2142;color:#fff}
+.lightsw button:focus-visible{outline:2px solid var(--vio)}
+.stage.day{background:linear-gradient(180deg,#6f9fd6 0%,#a9c8e8 38%,#dfe7ee 62%,#dfe7ee 100%)}
 .panel{display:grid;gap:14px}
 .grp{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--panel)}
 .grp h2{font:500 14px/1.3 Inter,sans-serif;color:var(--mute);margin:0 0 10px;display:flex;justify-content:space-between;gap:12px}
@@ -121,6 +126,7 @@ body{padding-bottom:76px}
       <div class="stage" id="stage">
         <div class="load" id="load" data-t="load">Loading the 3D studio…</div>
         <span class="pill a" data-t="hint">Drag to turn, pinch or scroll to zoom</span>
+        <div class="lightsw" id="light" role="group"></div>
         <span class="pill b" data-t="proto">Concept, not Valenzo’s official site</span>
       </div>
       <div class="views" id="views"></div>
@@ -163,7 +169,7 @@ body{padding-bottom:76px}
 {
 const T={
 en:{cbrand:'Wheel configurator concept',tag:'A website idea for Valenzo. Not their official site.',qlbl:'On Valenzo’s real site, a WhatsApp button would send them:',foot:'Concept prototype. Not made or endorsed by Valenzo.',car:'Car',paint:'Car colour',wheel:'Wheel design',fin:'Wheel finish',size:'Rim size',
-side:'Side',front:'¾ front',rear:'¾ rear',close:'Wheel close-up',spin:'Spin',
+side:'Side',front:'¾ front',rear:'¾ rear',close:'Wheel close-up',spin:'Spin',studio:'Studio',day:'Daylight',lightL:'Lighting',
 hint:'Drag to turn, pinch or scroll to zoom',proto:'Concept, not Valenzo’s official site',
 load:'Loading the 3D studio…',loadCar:'Loading the car…',credit:'Car 3D models',credit2:'(wheels and paint changed)',nogl:'This browser has 3D (WebGL) turned off, so the studio can’t show.',cdn:'The 3D studio couldn’t load. Check the connection and reload.',
 quote:'Get a quote on WhatsApp',quoteS:'Get a quote',copy:'Copy build',copied:'Copied',nocopy:'Copy didn’t work here. Select the text above instead.',
@@ -173,7 +179,7 @@ a2h:'Fitment checked first',a2p:'Send your car’s model and year. Size, offset 
 a3h:'How to order',s1:'Pick the design, finish and size here.',s2:'Send the build on WhatsApp.',s3:'Get your quote and fitment check.',s4:'Pay the deposit. Your wheels are forged and delivered.',
 sample:'Sample text and placeholder design names. Valenzo’s own lead times, prices, warranty and WhatsApp number go here.'},
 ar:{cbrand:'فكرة مُعِدّ الجنوط',tag:'فكرة موقع لفالينزو، وليس موقعهم الرسمي.',qlbl:'في موقع فالينزو الحقيقي، يرسل زر واتساب لهم هذه الرسالة:',foot:'نموذج تجريبي، ليس من إعداد فالينزو أو باعتماد منها.',car:'السيارة',paint:'لون السيارة',wheel:'تصميم الجنط',fin:'لون الجنط',size:'مقاس الجنط',
-side:'جانبي',front:'أمامي ¾',rear:'خلفي ¾',close:'الجنط عن قرب',spin:'تدوير',
+side:'جانبي',front:'أمامي ¾',rear:'خلفي ¾',close:'الجنط عن قرب',spin:'تدوير',studio:'استوديو',day:'ضوء النهار',lightL:'الإضاءة',
 hint:'اسحب لتدوير السيارة، وكبّر بإصبعين',proto:'فكرة تجريبية، ليست موقع فالينزو الرسمي',
 load:'جارٍ تحميل الاستوديو ثلاثي الأبعاد…',loadCar:'جارٍ تحميل السيارة…',credit:'نماذج السيارات ثلاثية الأبعاد',credit2:'(مع تغيير الجنوط واللون)',nogl:'العرض ثلاثي الأبعاد (WebGL) متوقف في هذا المتصفح.',cdn:'تعذّر تحميل الاستوديو ثلاثي الأبعاد. تحقّق من الاتصال وأعد التحميل.',
 quote:'اطلب عرض سعر عبر واتساب',quoteS:'اطلب السعر',copy:'نسخ المواصفات',copied:'تم النسخ',nocopy:'تعذّر النسخ هنا. حدّد النص أعلاه وانسخه.',
@@ -219,9 +225,9 @@ const KEY='valenzo-cfg-v1';
 const loadSaved=()=>{try{const o=JSON.parse(localStorage.getItem(KEY)||'{}');return o&&typeof o==='object'?o:{}}catch(e){return {}}};
 const sv=loadSaved();
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const st={car:CAR_BY[sv.car]?sv.car:'gt3',wheel:DES_BY[sv.wheel]?sv.wheel:'halo',fin:FIN_BY[sv.fin]?sv.fin:'bronze',size:SIZE_BY[sv.size]?sv.size:20,lang:sv.lang==='ar'?'ar':'en',paint:0,spin:!RM,view:'front'};
+const st={car:CAR_BY[sv.car]?sv.car:'gt3',wheel:DES_BY[sv.wheel]?sv.wheel:'halo',fin:FIN_BY[sv.fin]?sv.fin:'bronze',size:SIZE_BY[sv.size]?sv.size:20,lang:sv.lang==='ar'?'ar':'en',light:sv.light==='studio'?'studio':'day',paint:0,spin:!RM,view:'front'};
 st.paint=Number.isInteger(sv.paint)&&sv.paint>=0&&sv.paint<CAR_BY[st.car].paints.length?sv.paint:0;
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({car:st.car,paint:st.paint,wheel:st.wheel,fin:st.fin,size:st.size,lang:st.lang}))}catch(e){}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({car:st.car,paint:st.paint,wheel:st.wheel,fin:st.fin,size:st.size,lang:st.lang,light:st.light}))}catch(e){}};
 const $=s=>document.querySelector(s);
 const icon=d=>{const f=n=>(n*40).toFixed(1);
  const p=d.polys.map(q=>`<polygon points="${q.map(([x,y])=>f(x)+','+f(y)).join(' ')}"/>`).join('');
@@ -240,6 +246,7 @@ function render(){
  const ty='⁨'+s.t.replace(' ',' ')+'⁩';
  $('#spec').textContent=L==='ar'?`${f.n.ar} · ${s.in} إنش · إطارات ${ty}، جدار ${s.w} ملم`:`${f.n.en} · ${s.in}-inch · ${ty} tyres, ${s.w} mm sidewall`;
  $('#views').innerHTML=VIEWS.map(v=>`<button class="chip" data-k="view" data-v="${v}" aria-pressed="${st.view===v&&!st.spin}">${t[v]}</button>`).join('')+`<button class="chip spin" data-k="spin" aria-pressed="${st.spin}">${t.spin}</button>`;
+ $('#light').setAttribute('aria-label',t.lightL);$('#light').innerHTML=['studio','day'].map(v=>`<button data-k="light" data-v="${v}" aria-pressed="${st.light===v}">${v==='day'?'☀ ':''}${t[v]}</button>`).join('');
  $('#cars').innerHTML=CARS.map(x=>`<button class="opt" data-k="car" data-v="${x.id}" aria-pressed="${x.id===st.car}">${x.name[L]}</button>`).join('');
  $('#paints').innerHTML=c.paints.map((x,i)=>`<button class="dot" data-k="paint" data-v="${i}" aria-pressed="${i===st.paint}" aria-label="${x.n[L]}" title="${x.n[L]}"><i style="background:${x.c}"></i></button>`).join('');
  $('#vPaint').textContent=p.n[L];
@@ -257,6 +264,7 @@ document.addEventListener('click',e=>{
  const k=b.dataset.k,v=b.dataset.v,api=window.__v3;
  if(k==='lang'){st.lang=v;save();render();return}
  if(k==='view'){st.view=v;st.spin=false;render();if(api){api.spin(false);api.view(v)}return}
+ if(k==='light'){st.light=v;save();render();if(api)api.light(v);return}
  if(k==='spin'){st.spin=!st.spin;render();if(api)api.spin(st.spin);return}
  if(k==='copy'){const t=T[st.lang];Promise.resolve().then(()=>navigator.clipboard.writeText(msg())).then(()=>{b.textContent=t.copied;setTimeout(()=>b.textContent=T[st.lang].copy,1600)}).catch(()=>{b.textContent=t.nocopy});return}
  const val=(k==='paint'||k==='size')?+v:v;
@@ -312,7 +320,20 @@ function studio(){
  for(const z of[7.5,-7.5]){const f=new THREE.Mesh(pl,new THREE.MeshBasicMaterial({color:new THREE.Color('#d9d4cc').multiplyScalar(.7)}));f.scale.set(16,7,1);f.rotation.x=-Math.PI/2;f.position.set(0,-1.44,z);s.add(f)}
  return s;
 }
-scene.environment=pm.fromScene(studio(),.015).texture;
+// Outdoor daylight reflections: blue sky, hazy horizon, pale concrete ground and a small hot sun.
+// Dark paints and wheels show their shape here because the whole sky lights them.
+const SUN=new THREE.Vector3(3,6,4).normalize(),HAZE='#dfe7ee';
+function daylight(){
+ const s=new THREE.Scene(),g=new THREE.SphereGeometry(50,64,32),p=g.attributes.position,col=[],c=new THREE.Color();
+ const zen=new THREE.Color('#3f78c4').multiplyScalar(1.1),hor=new THREE.Color(HAZE).multiplyScalar(1.7),gnd=new THREE.Color('#b9b4ab').multiplyScalar(.85),gfar=new THREE.Color('#d2d0cb').multiplyScalar(1.2);
+ for(let i=0;i<p.count;i++){const h=p.getY(i)/50;if(h>=0)c.lerpColors(hor,zen,Math.pow(h,.55));else c.lerpColors(gfar,gnd,Math.min(1,-h*4));col.push(c.r,c.g,c.b)}
+ g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));
+ s.add(new THREE.Mesh(g,new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.BackSide})));
+ const sun=new THREE.Mesh(new THREE.SphereGeometry(2.2,16,8),new THREE.MeshBasicMaterial({color:new THREE.Color('#fff2da').multiplyScalar(60)}));sun.position.copy(SUN).multiplyScalar(44);s.add(sun);
+ return s;
+}
+const ENV={studio:pm.fromScene(studio(),.015).texture,day:pm.fromScene(daylight(),.015).texture};
+scene.environment=ENV.studio;
 scene.environmentIntensity=1;
 const cam=new THREE.PerspectiveCamera(30,1,.1,100);
 const ctl=new OrbitControls(cam,R.domElement);
@@ -324,7 +345,7 @@ function onCar(x,y){if(!carG)return false;const b=R.domElement.getBoundingClient
 R.domElement.addEventListener('touchstart',e=>{try{for(const t of e.touches)if(onCar(t.clientX,t.clientY)){e.preventDefault();return}}catch(_){}},{passive:false});
 Object.assign(ctl,{enableDamping:true,enablePan:false,maxPolarAngle:Math.PI/2-.04,minDistance:1.4,maxDistance:18,autoRotateSpeed:.6});
 const key=new THREE.DirectionalLight('#ffffff',1.5);key.position.set(3,6,4);scene.add(key);
-for(const [x,z,i] of [[-4.5,-3.5,45],[4.5,-3,30],[0,4.5,5]]){const l=new THREE.PointLight('#8b5cf6',i,0,2);l.position.set(x,1.3,z);scene.add(l)}
+const vio=[[-4.5,-3.5,45],[4.5,-3,30],[0,4.5,5]].map(([x,z,i])=>{const l=new THREE.PointLight('#8b5cf6',i,0,2);l.position.set(x,1.3,z);l.userData.i=i;scene.add(l);return l});
 
 const canvasTex=(draw,n=256)=>{const c=document.createElement('canvas');c.width=c.height=n;draw(c.getContext('2d'),n);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t};
 const radTex=stops=>canvasTex((g,n)=>{const gr=g.createRadialGradient(n/2,n/2,0,n/2,n/2,n/2);stops.forEach(([o,c])=>gr.addColorStop(o,c));g.fillStyle=gr;g.fillRect(0,0,n,n)});
@@ -334,6 +355,14 @@ const glow=new THREE.Mesh(new THREE.PlaneGeometry(11,11),new THREE.MeshBasicMate
 glow.rotation.x=-Math.PI/2;glow.position.y=.003;scene.add(glow);
 const shadow=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({map:radTex([[0,'rgba(0,0,0,.92)'],[.55,'rgba(0,0,0,.6)'],[1,'rgba(0,0,0,0)']]),transparent:true,depthWrite:false}));
 shadow.rotation.x=-Math.PI/2;shadow.position.y=.006;scene.add(shadow);shadow.material.opacity=.55;
+// Studio (dark room, violet ring) or outdoor daylight (sky, sun, concrete fading into haze).
+const FLOOR={studio:{color:'#0b0a10',metalness:.2,roughness:.42,clearcoat:.25,envMapIntensity:.5},day:{color:'#9a968f',metalness:0,roughness:.9,clearcoat:0,envMapIntensity:.8}};
+function setLight(m){const d=m==='day';
+ scene.environment=ENV[d?'day':'studio'];stage.classList.toggle('day',d);
+ floor.material.color.set(FLOOR[m].color);Object.assign(floor.material,FLOOR[m],{color:floor.material.color});floor.scale.setScalar(d?12:1);
+ glow.visible=!d;vio.forEach(l=>l.intensity=d?0:l.userData.i);
+ key.color.set(d?'#fff1dc':'#ffffff');key.intensity=d?2.6:1.5;key.position.copy(SUN).multiplyScalar(8);
+ scene.fog=d?new THREE.Fog(HAZE,12,40):null;shadow.material.opacity=d?.7:.55;R.toneMappingExposure=d?.95:.9}
 // Contact shadow: the car seen from below as a depth picture, blurred, laid on the floor. Redrawn only when the car or wheels change.
 const shRT=[0,1].map(()=>{const t=new THREE.WebGLRenderTarget(512,256);t.texture.generateMipmaps=false;return t});
 const cshadow=new THREE.Mesh(new THREE.PlaneGeometry(1,1).rotateX(Math.PI/2),new THREE.MeshBasicMaterial({map:shRT[0].texture,transparent:true,depthWrite:false,side:THREE.DoubleSide}));
@@ -626,7 +655,7 @@ function size(){const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;
 const ro=new ResizeObserver(size);ro.observe(stage);size();
 
 const CARS0=Object.values(VZ.CAR_BY);
-await setCar();setFin();view(viewName,true);ctl.autoRotate=st.spin;
+setLight(st.light);await setCar();setFin();view(viewName,true);ctl.autoRotate=st.spin;
 R.setAnimationLoop(now=>{
  if(tw){const t=Math.min(1,(now-tw.s)/850),e=1-(1-t)**3;cam.position.lerpVectors(tw.p0,tw.p1,e);ctl.target.lerpVectors(tw.t0,tw.t1,e);if(t>=1)tw=null}
  ctl.update();R.render(scene,cam);
@@ -634,7 +663,8 @@ R.setAnimationLoop(now=>{
 window.__v3={
  apply(k){if(k==='car'){setCar().then(ok=>{if(ok)view(viewName,false)})}else if(k==='paint')setPaint();else if(k==='wheel'||k==='size')setWheels();else if(k==='fin')setFin()},
  view(n){view(n,false)},
- spin(on){ctl.autoRotate=on}
+ spin(on){ctl.autoRotate=on},
+ light(m){setLight(m)}
 };
 VZ.ready();
 </script>
