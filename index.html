@@ -228,13 +228,13 @@ const bar=(r1,t1,w1,r2,t2,w2)=>{const A=[r1*Math.cos(t1),r1*Math.sin(t1)],B=[r2*
  return [[A[0]+nx*w1,A[1]+ny*w1],[B[0]+nx*w2,B[1]+ny*w2],[B[0]-nx*w2,B[1]-ny*w2],[A[0]-nx*w1,A[1]-ny*w1]]};
 const loop=(n,f)=>Array.from({length:n},(_,i)=>f(i*2*Math.PI/n+Math.PI/2)).flat();
 const DES=[
-{id:'halo',code:'V-01',name:{en:'Halo',ar:'هالو'},note:{en:'10 twin spokes that cross into a mesh',ar:'10 أذرع مزدوجة تتشابك عند الحافة'},conc:.05,
+{id:'halo',img:1,code:'V-01',name:{en:'Halo',ar:'هالو'},note:{en:'10 twin spokes that cross into a mesh',ar:'10 أذرع مزدوجة تتشابك عند الحافة'},conc:.05,
  polys:loop(10,t=>[bar(.3,t,.05,.6,t,.04),bar(.58,t,.034,1.03,t+.33,.026),bar(.58,t,.034,1.03,t-.33,.026)])},
 {id:'strada',img:1,code:'V-02',name:{en:'Strada',ar:'سترادا'},note:{en:'5 split spokes, deep concave',ar:'5 أذرع مشقوقة بتقعّر عميق'},conc:.085,
  polys:loop(5,t=>[bar(.28,t,.12,.44,t,.09),bar(.42,t,.075,1.03,t+.2,.055),bar(.42,t,.075,1.03,t-.2,.055)])},
-{id:'monza',code:'V-03',name:{en:'Monza',ar:'مونزا'},note:{en:'20 fine directional spokes',ar:'20 ذراعاً رفيعاً بانحناء موحّد'},conc:.04,
+{id:'monza',img:1,code:'V-03',name:{en:'Monza',ar:'مونزا'},note:{en:'20 fine directional spokes',ar:'20 ذراعاً رفيعاً بانحناء موحّد'},conc:.04,
  polys:loop(20,t=>[bar(.3,t,.024,1.03,t+.12,.02)])},
-{id:'terra',code:'V-04',name:{en:'Terra',ar:'تيرا'},note:{en:'Off-road face, bolted outer ring',ar:'للطرق الوعرة بحلقة خارجية مثبّتة بالبراغي'},conc:.015,
+{id:'terra',img:1,code:'V-04',name:{en:'Terra',ar:'تيرا'},note:{en:'Off-road face, bolted outer ring',ar:'للطرق الوعرة بحلقة خارجية مثبّتة بالبراغي'},conc:.015,
  polys:loop(8,t=>[bar(.32,t,.05,.93,t+.1,.05),bar(.32,t,.05,.93,t-.1,.05)]),rings:[[.3,.42],[.88,1.02]],bolts:[.95,24,.011]}
 ];
 const FIN=[
