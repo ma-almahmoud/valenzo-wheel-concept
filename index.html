@@ -90,6 +90,7 @@ footer .cr a{color:inherit}
 .opt:hover{border-color:#4a4260}
 .opt[aria-pressed=true]{border-color:var(--vio);box-shadow:inset 0 0 0 1px var(--vio);background:#1a1428}
 .wh svg{width:78px;height:78px;display:block}
+.wh img{width:78px;height:78px;display:block;border-radius:50%}
 .wh b{font-weight:600}
 .wh span,.sizes span{font-size:13px;color:var(--mute)}
 .sizes strong{font:italic 800 24px/1 Saira,sans-serif}
@@ -229,7 +230,7 @@ const loop=(n,f)=>Array.from({length:n},(_,i)=>f(i*2*Math.PI/n+Math.PI/2)).flat(
 const DES=[
 {id:'halo',code:'V-01',name:{en:'Halo',ar:'هالو'},note:{en:'10 twin spokes that cross into a mesh',ar:'10 أذرع مزدوجة تتشابك عند الحافة'},conc:.05,
  polys:loop(10,t=>[bar(.3,t,.05,.6,t,.04),bar(.58,t,.034,1.03,t+.33,.026),bar(.58,t,.034,1.03,t-.33,.026)])},
-{id:'strada',code:'V-02',name:{en:'Strada',ar:'سترادا'},note:{en:'5 split spokes, deep concave',ar:'5 أذرع مشقوقة بتقعّر عميق'},conc:.085,
+{id:'strada',img:1,code:'V-02',name:{en:'Strada',ar:'سترادا'},note:{en:'5 split spokes, deep concave',ar:'5 أذرع مشقوقة بتقعّر عميق'},conc:.085,
  polys:loop(5,t=>[bar(.28,t,.12,.44,t,.09),bar(.42,t,.075,1.03,t+.2,.055),bar(.42,t,.075,1.03,t-.2,.055)])},
 {id:'monza',code:'V-03',name:{en:'Monza',ar:'مونزا'},note:{en:'20 fine directional spokes',ar:'20 ذراعاً رفيعاً بانحناء موحّد'},conc:.04,
  polys:loop(20,t=>[bar(.3,t,.024,1.03,t+.12,.02)])},
@@ -302,7 +303,7 @@ function render(){
  $('#cars').innerHTML=CARS.map(x=>`<button class="opt" data-k="car" data-v="${x.id}" aria-pressed="${x.id===st.car}">${x.name[L]}</button>`).join('');
  $('#paints').innerHTML=c.paints.map((x,i)=>`<button class="dot" data-k="paint" data-v="${i}" aria-pressed="${i===st.paint}" aria-label="${x.n[L]}" title="${x.n[L]}"><i style="background:${x.c}"></i></button>`).join('');
  $('#vPaint').textContent=p.n[L];
- $('#wheels').innerHTML=DES.map(x=>`<button class="opt wh" data-k="wheel" data-v="${x.id}" aria-pressed="${x.id===st.wheel}" style="color:${f.ico}">${icon(x)}<b style="color:var(--ink)">${x.code} ${x.name[L]}</b><span>${x.note[L]}</span></button>`).join('');
+ $('#wheels').innerHTML=DES.map(x=>`<button class="opt wh" data-k="wheel" data-v="${x.id}" aria-pressed="${x.id===st.wheel}" style="color:${f.ico}">${x.img?`<img src="photos/wheels/${x.id}-${st.fin}.webp" alt="" width="78" height="78" decoding="async">`:icon(x)}<b style="color:var(--ink)">${x.code} ${x.name[L]}</b><span>${x.note[L]}</span></button>`).join('');
  $('#vWheel').textContent=`${d.code} ${d.name[L]}`;
  $('#fins').innerHTML=FIN.map(x=>`<button class="dot" data-k="fin" data-v="${x.id}" aria-pressed="${x.id===st.fin}" aria-label="${x.n[L]}" title="${x.n[L]}"><i style="background:${x.css}"></i></button>`).join('');
  $('#vFin').textContent=f.n[L];
