@@ -154,7 +154,7 @@ body{padding-bottom:76px}
 <footer>
   <span data-t="foot">Concept prototype. Not made or endorsed by Valenzo.</span>
   <a href="https://www.instagram.com/valenzo.qa/" target="_blank" rel="noopener">Valenzo on Instagram</a>
-  <span class="cr"><span data-t="credit">Car 3D models</span> <span data-t="credit2">(wheels and paint changed)</span>: <span dir="ltr">Porsche 911 GT3 and BMW 1M: author unknown</span></span>
+  <span class="cr"><span data-t="credit">Car 3D models</span> <span data-t="credit2">(wheels and paint changed)</span>: <span dir="ltr">Porsche 911 GT3 and BMW 1M: author unknown</span> · <span dir="ltr">Sky: <a href="https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky" target="_blank" rel="noopener">Kloofendal 48d Partly Cloudy</a>, Poly Haven (CC0)</span></span>
 </footer>
 
 <div class="bar"><span id="barTxt"></span><button class="btn wa" data-k="copy" data-t="copy">Copy build</button></div>
@@ -282,6 +282,7 @@ import {VerticalBlurShader} from 'three/addons/shaders/VerticalBlurShader.js';
 import {FullScreenQuad} from 'three/addons/postprocessing/Pass.js';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {DRACOLoader} from 'three/addons/loaders/DRACOLoader.js';
+import {RGBELoader} from 'three/addons/loaders/RGBELoader.js';
 
 const VZ=window.VZ,st=VZ.state,stage=document.getElementById('stage');
 let R;
@@ -291,12 +292,22 @@ R.toneMapping=THREE.NeutralToneMapping;R.toneMappingExposure=.9;
 stage.prepend(R.domElement);
 const scene=new THREE.Scene();
 const pm=new THREE.PMREMGenerator(R);
-// Outdoor daylight reflections: blue sky, hazy horizon, pale concrete ground and a small hot sun.
-// Dark paints and wheels show their shape here because the whole sky lights them.
-const SUN=new THREE.Vector3(3,6,4).normalize(),HAZE='#dfe7ee';
-function daylight(){
- const s=new THREE.Scene(),g=new THREE.SphereGeometry(50,64,32),p=g.attributes.position,col=[],c=new THREE.Color();
- const zen=new THREE.Color('#3f78c4').multiplyScalar(1.1),hor=new THREE.Color(HAZE).multiplyScalar(1.7),gnd=new THREE.Color('#b9b4ab').multiplyScalar(.85),gfar=new THREE.Color('#d2d0cb').multiplyScalar(1.2);
+// Outdoor daylight reflections. A drawn sky shows at once; the real sky photo replaces it when it has loaded.
+// Sky photo: "Kloofendal 48d Partly Cloudy (Pure Sky)" by Greg Zaal (sky edits Jarod Guest), Poly Haven, CC0. Its sun is at u=.595, 48° up.
+// Only the photo's sky is used: below the horizon it is dark, so a pale concrete ground goes there (it lights the rims).
+const SUN=new THREE.Vector3().setFromSphericalCoords(1,THREE.MathUtils.degToRad(42),Math.atan2(3,4)),HAZE='#dfe7ee';
+const SKY={url:'env/kloofendal_48d_partly_cloudy_puresky_1k.hdr',u:.595,el:48,gain:2.8,clamp:2000};
+function daylight(sky){
+ const s=new THREE.Scene(),gnd=new THREE.Color('#b9b4ab').multiplyScalar(.85);
+ if(sky){
+  const t=THREE.MathUtils.degToRad(90-SKY.el),a=2*Math.PI*SKY.u,dome=new THREE.Mesh(new THREE.SphereGeometry(50,64,32),new THREE.MeshBasicMaterial({map:sky,side:THREE.BackSide,color:new THREE.Color().setScalar(SKY.gain)}));
+  dome.rotation.y=Math.atan2(Math.sin(a)*Math.sin(t),-Math.cos(a)*Math.sin(t))-Math.atan2(SUN.z,SUN.x); // turn the photo's sun onto SUN
+  s.add(dome);
+  const g=new THREE.Mesh(new THREE.CircleGeometry(49,64),new THREE.MeshBasicMaterial({color:gnd}));g.rotation.x=-Math.PI/2;g.position.y=-1.44;s.add(g);
+  return s;
+ }
+ const g=new THREE.SphereGeometry(50,64,32),p=g.attributes.position,col=[],c=new THREE.Color();
+ const zen=new THREE.Color('#3f78c4').multiplyScalar(1.1),hor=new THREE.Color(HAZE).multiplyScalar(1.7),gfar=new THREE.Color('#d2d0cb').multiplyScalar(1.2);
  for(let i=0;i<p.count;i++){const h=p.getY(i)/50;if(h>=0)c.lerpColors(hor,zen,Math.pow(h,.55));else c.lerpColors(gfar,gnd,Math.min(1,-h*4));col.push(c.r,c.g,c.b)}
  g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));
  s.add(new THREE.Mesh(g,new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.BackSide})));
@@ -304,6 +315,10 @@ function daylight(){
  return s;
 }
 scene.environment=pm.fromScene(daylight(),.015).texture;
+new RGBELoader().setDataType(THREE.FloatType).loadAsync(SKY.url).then(t=>{
+ // The photo's sun is ~60,000x the sky; the scene's sun light already does its job, so cap it to a bright highlight.
+ const a=t.image.data;for(let i=0;i<a.length;i+=4){const L=.2126*a[i]+.7152*a[i+1]+.0722*a[i+2];if(L>SKY.clamp){const k=SKY.clamp/L;a[i]*=k;a[i+1]*=k;a[i+2]*=k}}t.needsUpdate=true;
+ const old=scene.environment;scene.environment=pm.fromScene(daylight(t),.015).texture;old.dispose();t.dispose()}).catch(()=>{}); // keep the drawn sky if the photo fails
 scene.environmentIntensity=1;
 const cam=new THREE.PerspectiveCamera(30,1,.1,100);
 const ctl=new OrbitControls(cam,R.domElement);
@@ -315,12 +330,12 @@ function onCar(x,y){if(!carG)return false;const b=R.domElement.getBoundingClient
 R.domElement.addEventListener('touchstart',e=>{try{for(const t of e.touches)if(onCar(t.clientX,t.clientY)){e.preventDefault();return}}catch(_){}},{passive:false});
 Object.assign(ctl,{enableDamping:true,enablePan:false,maxPolarAngle:Math.PI/2-.04,minDistance:1.4,maxDistance:18,autoRotateSpeed:.6});
 // The sun, matching the bright spot in the sky reflections, and a haze that swallows the far ground.
-const key=new THREE.DirectionalLight('#fff1dc',2.6);key.position.copy(SUN).multiplyScalar(8);scene.add(key);
+const key=new THREE.DirectionalLight('#fff1dc',1.8);key.position.copy(SUN).multiplyScalar(8);scene.add(key);
 scene.fog=new THREE.Fog(HAZE,12,40);R.toneMappingExposure=.95;
 
 const canvasTex=(draw,n=256)=>{const c=document.createElement('canvas');c.width=c.height=n;draw(c.getContext('2d'),n);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t};
 const radTex=stops=>canvasTex((g,n)=>{const gr=g.createRadialGradient(n/2,n/2,0,n/2,n/2,n/2);stops.forEach(([o,c])=>gr.addColorStop(o,c));g.fillStyle=gr;g.fillRect(0,0,n,n)});
-const floor=new THREE.Mesh(new THREE.CircleGeometry(4.6,96),new THREE.MeshStandardMaterial({color:'#9a968f',metalness:0,roughness:.9,envMapIntensity:.8}));
+const floor=new THREE.Mesh(new THREE.CircleGeometry(4.6,96),new THREE.MeshStandardMaterial({color:'#9a968f',metalness:0,roughness:.9,envMapIntensity:.7}));
 floor.rotation.x=-Math.PI/2;floor.scale.setScalar(12);scene.add(floor);
 const shadow=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({map:radTex([[0,'rgba(0,0,0,.92)'],[.55,'rgba(0,0,0,.6)'],[1,'rgba(0,0,0,0)']]),transparent:true,depthWrite:false}));
 shadow.rotation.x=-Math.PI/2;shadow.position.y=.006;scene.add(shadow);shadow.material.opacity=.7;
