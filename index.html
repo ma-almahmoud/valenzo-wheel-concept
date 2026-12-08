@@ -383,11 +383,34 @@ const M={
 };
 // Metallic flake: tiny random tilts of the base-coat normal, under a smooth clear coat.
 const flake={value:0};
-M.paint.onBeforeCompile=s=>{s.uniforms.uFlake=flake;
+function flakeShader(s){s.uniforms.uFlake=flake;
  s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vFP;').replace('#include <begin_vertex>','#include <begin_vertex>\nvFP=(modelMatrix*vec4(transformed,1.)).xyz;');
  s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vFP;uniform float uFlake;\nvec3 fh3(vec3 p){p=fract(p*vec3(.1031,.1030,.0973));p+=dot(p,p.yxz+33.33);return fract((p.xxy+p.yxx)*p.zyx);}')
   .replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\nif(uFlake>0.)normal=normalize(normal+uFlake*(fh3(floor(vFP*700.)+.5)*2.-1.));');
-};
+}
+M.paint.onBeforeCompile=flakeShader;
+// Soft shadows baked in Blender (ambient occlusion), stored per vertex in the model's colour channel.
+// They dim only the reflected studio light, like three.js's own aoMap.
+const AO_GLSL=`#include <aomap_fragment>
+ float bAO=mix(1.,vBAO,.92);
+ reflectedLight.indirectDiffuse*=bAO;
+ #if defined(USE_CLEARCOAT)
+  clearcoatSpecularIndirect*=bAO;
+ #endif
+ #if defined(USE_SHEEN)
+  sheenSpecularIndirect*=bAO;
+ #endif
+ #if defined(USE_ENVMAP)&&defined(STANDARD)
+  reflectedLight.indirectSpecular*=computeSpecularOcclusion(saturate(dot(geometryNormal,geometryViewDir)),bAO,material.roughness);
+ #endif`;
+function aoShader(s){
+ s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nattribute vec4 color;varying float vBAO;').replace('#include <begin_vertex>','#include <begin_vertex>\nvBAO=color.r;');
+ s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying float vBAO;').replace('#include <aomap_fragment>',AO_GLSL);
+}
+const paints=[M.paint],aoCache=new WeakMap();
+function withAO(m){const k=m.clone(),p=m===M.paint;k.vertexColors=false;
+ k.onBeforeCompile=s=>{if(p)flakeShader(s);aoShader(s)};k.customProgramCacheKey=()=>p?'bao-paint':'bao';
+ if(p)paints.push(k);return k}
 
 const TR=.345,TW=.3;
 const box=(w,h,d,m,x,y,z)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);return o};
@@ -539,7 +562,7 @@ function getWheel(id,inch){
 }
 
 const carCache={};let car=null,carG=null,wheels=[],viewName=st.view,tw=null;
-function setPaint(){const p=car.paints[st.paint],met=p.m==='met',mat=p.m==='mat';M.paint.color.set(p.c);Object.assign(M.paint,{metalness:met?.62:0,roughness:mat?.6:met?.36:.42,clearcoat:mat?.12:1,clearcoatRoughness:mat?.5:.025});flake.value=met?.03:0}
+function setPaint(){const p=car.paints[st.paint],met=p.m==='met',mat=p.m==='mat';for(const m of paints){m.color.set(p.c);Object.assign(m,{metalness:met?.62:0,roughness:mat?.6:met?.36:.42,clearcoat:mat?.12:1,clearcoatRoughness:mat?.5:.025})}flake.value=met?.03:0}
 function setFin(){const f=VZ.FIN_BY[st.fin],ap=(m,[c,me,ro,cc])=>{m.color.set(c);m.metalness=me;m.roughness=ro;m.clearcoat=cc};ap(M.spoke,f.s);ap(M.lip,f.l||f.s)}
 function setWheels(){
  wheels.forEach(w=>w.parent&&w.parent.remove(w));wheels=[];
@@ -562,7 +585,8 @@ async function modelCar(c){
   else if((c.hideMat||[]).includes(n))o.visible=false;
   else if(role==='win'){if(!done.has(m)){done.add(m);Object.assign(m,{roughness:.04,metalness:.15,envMapIntensity:1.3})}}
   else if(ROLE[role])o.material=ROLE[role];
-  else if(c.objfix){if(/chrome/i.test(n))o.material=M.chrome;else if(m.transparent&&m.opacity<.6&&!m.map)o.material=M.glass;else if(!done.has(m)){done.add(m);m.color.convertSRGBToLinear();m.roughness=.55;m.metalness=.1}}});
+  else if(c.objfix){if(/chrome/i.test(n))o.material=M.chrome;else if(m.transparent&&m.opacity<.6&&!m.map)o.material=M.glass;else if(!done.has(m)){done.add(m);m.color.convertSRGBToLinear();m.roughness=.55;m.metalness=.1}}
+  if(c.objfix&&o.geometry.attributes.color){const cur=o.material;if(cur.transparent)cur.vertexColors=false;else{let a=aoCache.get(cur);if(!a){a=withAO(cur);aoCache.set(cur,a)}o.material=a}}});
  const all=new THREE.Box3();s.traverse(o=>{if(o.isMesh&&o.visible&&!o.material.transparent){const b=new THREE.Box3().setFromObject(o);all.union(b)}});
  const k=2*TR/(fb.max.y-fb.min.y),zc=(all.min.z+all.max.z)/2,half=b=>k*(Math.max(Math.abs(b.min.x),Math.abs(b.max.x)))-TW/2+.01;
  const inner=new THREE.Group();inner.add(s);inner.scale.setScalar(k);inner.rotation.y=Math.PI/2;inner.position.set(-k*zc,-k*fb.min.y,0);
