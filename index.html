@@ -98,7 +98,7 @@ footer{border-top:1px solid var(--line);padding:18px max(4vw,16px);display:flex;
 .bar .btn{min-height:44px;flex:none}
 body{padding-bottom:76px}
 }
-@media(max-width:600px){.tag{display:none}.logo{font-size:18px}.pill.a{display:none}.stage{height:clamp(280px,88vw,420px)}.chip.spin{margin-inline-start:0}.cars .opt{font-size:13px}}
+@media(max-width:600px){.tag{display:none}.logo{font-size:18px}.pill.a{display:none}.pill.b{font-size:11px;padding:3px 9px;bottom:8px;inset-inline-end:8px;background:#0b0a0f99}.stage{height:clamp(200px,58vw,280px);min-height:0}.chip.spin{margin-inline-start:0}.cars .opt{font-size:13px}}
 </style>
 </head>
 <body>
@@ -295,6 +295,7 @@ scene.environment=pm.fromScene(new RoomEnvironment(),.04).texture;
 scene.environmentIntensity=.85;
 const cam=new THREE.PerspectiveCamera(30,1,.1,100);
 const ctl=new OrbitControls(cam,R.domElement);
+R.domElement.style.touchAction='pan-y';
 Object.assign(ctl,{enableDamping:true,enablePan:false,maxPolarAngle:Math.PI/2-.04,minDistance:1.4,maxDistance:18,autoRotateSpeed:.6});
 const key=new THREE.DirectionalLight('#ffffff',1.5);key.position.set(3,6,4);scene.add(key);
 for(const [x,z,i] of [[-4.5,-3.5,45],[4.5,-3,30],[0,4.5,12]]){const l=new THREE.PointLight('#8b5cf6',i,0,2);l.position.set(x,1.3,z);scene.add(l)}
