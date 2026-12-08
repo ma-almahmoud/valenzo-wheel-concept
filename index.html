@@ -183,7 +183,7 @@ footer{border-top:1px solid var(--line);padding:18px max(4vw,16px);display:flex;
 <footer>
   <span data-t="foot">Concept prototype. Not made or endorsed by Valenzo.</span>
   <a href="https://www.instagram.com/valenzo.qa/" target="_blank" rel="noopener">Valenzo on Instagram</a>
-  <span class="cr"><span data-t="credit">Car 3D models</span> <span data-t="credit2">(wheels and paint changed)</span>: <span dir="ltr">Porsche 911 GT3 and BMW 1M: author unknown</span> · <span dir="ltr">Sky: <a href="https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky" target="_blank" rel="noopener">Kloofendal 48d Partly Cloudy</a>, Poly Haven (CC0)</span></span>
+  <span class="cr" id="cr3d"><span data-t="credit">Car 3D models</span> <span data-t="credit2">(wheels and paint changed)</span>: <span dir="ltr">Porsche 911 GT3 and BMW 1M: author unknown</span> · <span dir="ltr">Sky: <a href="https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky" target="_blank" rel="noopener">Kloofendal 48d Partly Cloudy</a>, Poly Haven (CC0)</span></span>
 </footer>
 
 </div>
@@ -194,7 +194,7 @@ footer{border-top:1px solid var(--line);padding:18px max(4vw,16px);display:flex;
 const T={
 en:{cbrand:'Wheel configurator concept',tag:'A website idea for Valenzo. Not their official site.',qlbl:'On Valenzo’s real site, a WhatsApp button would send them:',foot:'Concept prototype. Not made or endorsed by Valenzo.',car:'Car',paint:'Car colour',wheel:'Wheel design',fin:'Wheel finish',size:'Rim size',
 side:'Side',front:'¾ front',rear:'¾ rear',close:'Wheel close-up',spin:'Spin',
-mode3d:'3D',modePh:'Photos',phNone:'Photos aren’t made for this build yet.',phHave:'Photos so far: Porsche 911 GT3 in black, V-02 Strada in polished silver.',phGo:'Show that build',phAI:'AI render',prev:'Previous photo',next:'Next photo',
+mode3d:'3D',modePh:'Photos',phNone:'Photos aren’t made for this build yet.',phHave:'Photos so far: Porsche 911 GT3 (black or GT silver) with V-02 Strada, and BMW 1M (Valencia orange or black) with V-05 Corsa.',phGo:'Show that build',phAI:'AI render',prev:'Previous photo',next:'Next photo',
 ph:['¾ front','Side','¾ rear','Low ¾ front','Front wheel','Rear wheel'],
 hint:'Drag to turn, pinch or scroll to zoom',proto:'Concept, not Valenzo’s official site',
 load:'Loading the 3D view…',loadCar:'Loading the car…',credit:'Car 3D models',credit2:'(wheels and paint changed)',nogl:'This browser has 3D (WebGL) turned off, so the 3D view can’t show.',cdn:'The 3D view couldn’t load. Check the connection and reload.',
@@ -206,7 +206,7 @@ a3h:'How to order',s1:'Pick the design, finish and size here.',s2:'Send the buil
 sample:'Sample text and placeholder design names. Valenzo’s own lead times, prices, warranty and WhatsApp number go here.'},
 ar:{cbrand:'فكرة مُعِدّ الجنوط',tag:'فكرة موقع لفالينزو، وليس موقعهم الرسمي.',qlbl:'في موقع فالينزو الحقيقي، يرسل زر واتساب لهم هذه الرسالة:',foot:'نموذج تجريبي، ليس من إعداد فالينزو أو باعتماد منها.',car:'السيارة',paint:'لون السيارة',wheel:'تصميم الجنط',fin:'لون الجنط',size:'مقاس الجنط',
 side:'جانبي',front:'أمامي ¾',rear:'خلفي ¾',close:'الجنط عن قرب',spin:'تدوير',
-mode3d:'ثلاثي الأبعاد',modePh:'صور',phNone:'لم تُجهَّز صور لهذا التصميم بعد.',phHave:'الصور المتوفرة حالياً: بورشه 911 GT3 باللون الأسود مع جنط V-02 سترادا فضي مصقول.',phGo:'اعرض هذا التصميم',phAI:'صورة بالذكاء الاصطناعي',prev:'الصورة السابقة',next:'الصورة التالية',
+mode3d:'ثلاثي الأبعاد',modePh:'صور',phNone:'لم تُجهَّز صور لهذا التصميم بعد.',phHave:'الصور المتوفرة حالياً: بورشه 911 GT3 (أسود أو فضي GT) مع جنط V-02 سترادا، وبي إم دبليو 1M (برتقالي أو أسود) مع جنط V-05 كورسا.',phGo:'اعرض هذا التصميم',phAI:'صورة بالذكاء الاصطناعي',prev:'الصورة السابقة',next:'الصورة التالية',
 ph:['أمامي ¾','جانبي','خلفي ¾','أمامي ¾ منخفض','الجنط الأمامي','الجنط الخلفي'],
 hint:'اسحب لتدوير السيارة، وكبّر بإصبعين',proto:'فكرة تجريبية، ليست موقع فالينزو الرسمي',
 load:'جارٍ تحميل العرض ثلاثي الأبعاد…',loadCar:'جارٍ تحميل السيارة…',credit:'نماذج السيارات ثلاثية الأبعاد',credit2:'(مع تغيير الجنوط واللون)',nogl:'العرض ثلاثي الأبعاد (WebGL) متوقف في هذا المتصفح.',cdn:'تعذّر تحميل العرض ثلاثي الأبعاد. تحقّق من الاتصال وأعد التحميل.',
@@ -235,7 +235,9 @@ const DES=[
 {id:'monza',img:1,code:'V-03',name:{en:'Monza',ar:'مونزا'},note:{en:'20 fine directional spokes',ar:'20 ذراعاً رفيعاً بانحناء موحّد'},conc:.04,
  polys:loop(20,t=>[bar(.3,t,.024,1.03,t+.12,.02)])},
 {id:'terra',img:1,code:'V-04',name:{en:'Terra',ar:'تيرا'},note:{en:'Off-road face, bolted outer ring',ar:'للطرق الوعرة بحلقة خارجية مثبّتة بالبراغي'},conc:.015,
- polys:loop(8,t=>[bar(.32,t,.05,.93,t+.1,.05),bar(.32,t,.05,.93,t-.1,.05)]),rings:[[.3,.42],[.88,1.02]],bolts:[.95,24,.011]}
+ polys:loop(8,t=>[bar(.32,t,.05,.93,t+.1,.05),bar(.32,t,.05,.93,t-.1,.05)]),rings:[[.3,.42],[.88,1.02]],bolts:[.95,24,.011]},
+{id:'corsa',img:1,code:'V-05',name:{en:'Corsa',ar:'كورسا'},note:{en:'12 split spokes, windowed outer ring',ar:'12 ذراعاً مشقوقاً وحلقة خارجية بفتحات'},conc:.03,
+ polys:loop(12,t=>[bar(.3,t,.04,.74,t,.03)]),rings:[[.3,.4],[.76,1.02]]}
 ];
 const FIN=[
 {id:'bronze',n:{en:'Satin bronze',ar:'برونزي ساتان'},s:['#8c6a45',1,.36,.4],css:'radial-gradient(circle at 35% 30%,#e3bd8c,#8a6440 55%,#4a3420)',ico:'#c9a273'},
@@ -264,9 +266,20 @@ const msg=()=>{const L=st.lang,c=CAR_BY[st.car],d=DES_BY[st.wheel],f=FIN_BY[st.f
  :`Hi Valenzo, I’d like a quote: ${d.code} ${d.name.en}, ${f.n.en}, ${st.size}-inch, for a ${c.name.en} (${p.n.en}).`};
 const VIEWS=['side','front','rear','close'];
 // Rendered photo sets, one per build (car|paint index|wheel|finish). Shots match T[lang].ph labels by order.
-const PH={'gt3|3|strada|silver':{dir:'photos/gt3-black-strada-silver/',shots:['1-front34','2-side','3-rear34','4-low34','5-wheel-front','6-wheel-rear']}};
+// PHOTO_ONLY: the 3D view is switched off for now (its code stays below; set this to false to bring it back).
+const PHOTO_ONLY=true;
+const SHOTS=['1-front34','2-side','3-rear34','4-low34','5-wheel-front','6-wheel-rear'];
+const PH={};
+for(const [car,pi,pn,wh,fins] of [['gt3',3,'black','strada',['silver','bronze']],['gt3',2,'silver','strada',['silver','bronze']],['m1',0,'orange','corsa',['bronze','gun']],['m1',2,'black','corsa',['bronze','gun']]])
+ for(const f of fins)PH[`${car}|${pi}|${wh}|${f}`]={dir:`photos/${car}-${pn}-${wh}-${f}/`,shots:SHOTS};
+// What each car offers while only photos are shown: paint indexes, then wheel → finishes.
+const OFFER={gt3:{paints:[3,2],wheels:{strada:['silver','bronze']}},m1:{paints:[0,2],wheels:{corsa:['bronze','gun']}}};
+const fit=()=>{if(!PHOTO_ONLY)return;const o=OFFER[st.car]||OFFER.gt3;if(!OFFER[st.car])st.car='gt3';
+ if(!o.paints.includes(st.paint))st.paint=o.paints[0];
+ if(!o.wheels[st.wheel])st.wheel=Object.keys(o.wheels)[0];
+ if(!o.wheels[st.wheel].includes(st.fin))st.fin=o.wheels[st.wheel][0]};
 const PH_DEFAULT={car:'gt3',paint:3,wheel:'strada',fin:'silver',size:20};
-st.mode='3d';st.phI=0;
+st.mode=PHOTO_ONLY?'photo':'3d';st.phI=0;fit();
 const phSet=()=>PH[`${st.car}|${st.paint}|${st.wheel}|${st.fin}`];
 function renderPhoto(){
  const t=T[st.lang],c=CAR_BY[st.car],on=st.mode==='photo',ph=$('#ph');
@@ -294,18 +307,19 @@ function render(){
  $('#title').textContent=L==='ar'?`${d.code} ${d.name.ar} على ${c.name.ar}`:`${d.code} ${d.name.en} on the ${c.name.en}`;
  const ty='⁨'+s.t.replace(' ',' ')+'⁩';
  $('#spec').textContent=L==='ar'?`${f.n.ar} · ${s.in} إنش · إطارات ${ty}، جدار ${s.w} ملم`:`${f.n.en} · ${s.in}-inch · ${ty} tyres, ${s.w} mm sidewall`;
- const modeSw=`<span class="mode" role="group"><button class="chip" data-k="mode" data-v="3d" aria-pressed="${st.mode==='3d'}">${t.mode3d}</button><button class="chip" data-k="mode" data-v="photo" aria-pressed="${st.mode==='photo'}">${t.modePh}</button></span>`;
+ const modeSw=PHOTO_ONLY?'':`<span class="mode" role="group"><button class="chip" data-k="mode" data-v="3d" aria-pressed="${st.mode==='3d'}">${t.mode3d}</button><button class="chip" data-k="mode" data-v="photo" aria-pressed="${st.mode==='photo'}">${t.modePh}</button></span>`;
  const set=phSet();
  $('#views').innerHTML=modeSw+(st.mode==='3d'
   ?VIEWS.map(v=>`<button class="chip" data-k="view" data-v="${v}" aria-pressed="${st.view===v&&!st.spin}">${t[v]}</button>`).join('')+`<button class="chip spin" data-k="spin" aria-pressed="${st.spin}">${t.spin}</button>`
   :(set?`<div class="thumbs">${set.shots.map((s,i)=>`<button class="thumb" data-k="phi" data-v="${i}" aria-pressed="${i===st.phI}" aria-label="${t.ph[i]}"><img src="${set.dir+s}-t.jpg" alt="" loading="lazy"></button>`).join('')}</div>`:''));
  renderPhoto();
  $('#cars').innerHTML=CARS.map(x=>`<button class="opt" data-k="car" data-v="${x.id}" aria-pressed="${x.id===st.car}">${x.name[L]}</button>`).join('');
- $('#paints').innerHTML=c.paints.map((x,i)=>`<button class="dot" data-k="paint" data-v="${i}" aria-pressed="${i===st.paint}" aria-label="${x.n[L]}" title="${x.n[L]}"><i style="background:${x.c}"></i></button>`).join('');
+ const off=PHOTO_ONLY?OFFER[st.car]:null;
+ $('#paints').innerHTML=c.paints.map((x,i)=>off&&!off.paints.includes(i)?'':`<button class="dot" data-k="paint" data-v="${i}" aria-pressed="${i===st.paint}" aria-label="${x.n[L]}" title="${x.n[L]}"><i style="background:${x.c}"></i></button>`).join('');
  $('#vPaint').textContent=p.n[L];
- $('#wheels').innerHTML=DES.map(x=>`<button class="opt wh" data-k="wheel" data-v="${x.id}" aria-pressed="${x.id===st.wheel}" style="color:${f.ico}">${x.img?`<img src="photos/wheels/${x.id}-${st.fin}.webp" alt="" width="78" height="78" decoding="async">`:icon(x)}<b style="color:var(--ink)">${x.code} ${x.name[L]}</b><span>${x.note[L]}</span></button>`).join('');
+ $('#wheels').innerHTML=DES.filter(x=>!off||off.wheels[x.id]).map(x=>`<button class="opt wh" data-k="wheel" data-v="${x.id}" aria-pressed="${x.id===st.wheel}" style="color:${f.ico}">${x.img?`<img src="photos/wheels/${x.id}-${st.fin}.webp" alt="" width="78" height="78" decoding="async">`:icon(x)}<b style="color:var(--ink)">${x.code} ${x.name[L]}</b><span>${x.note[L]}</span></button>`).join('');
  $('#vWheel').textContent=`${d.code} ${d.name[L]}`;
- $('#fins').innerHTML=FIN.map(x=>`<button class="dot" data-k="fin" data-v="${x.id}" aria-pressed="${x.id===st.fin}" aria-label="${x.n[L]}" title="${x.n[L]}"><i style="background:${x.css}"></i></button>`).join('');
+ $('#fins').innerHTML=FIN.filter(x=>!off||off.wheels[st.wheel].includes(x.id)).map(x=>`<button class="dot" data-k="fin" data-v="${x.id}" aria-pressed="${x.id===st.fin}" aria-label="${x.n[L]}" title="${x.n[L]}"><i style="background:${x.css}"></i></button>`).join('');
  $('#vFin').textContent=f.n[L];
  $('#sizes').innerHTML=SIZES.map(x=>`<button class="opt" data-k="size" data-v="${x.in}" aria-pressed="${x.in===st.size}"><strong>${x.in}″</strong><span dir="ltr">${x.t}</span></button>`).join('');
  $('#vSize').textContent=L==='ar'?`${s.in} إنش`:`${s.in}-inch`;
@@ -327,20 +341,23 @@ document.addEventListener('click',e=>{
  const val=(k==='paint'||k==='size')?+v:v;
  if(st[k]===val)return;
  st[k]=val;if(k==='car')st.paint=Math.min(st.paint,CAR_BY[val].paints.length-1);
+ fit();
  save();render();if(api)api.apply(k);
 });
 window.VZ={state:st,CAR_BY,DES_BY,FIN_BY,RM,t:k=>T[st.lang][k],
  ready(){const l=$('#load');if(l)l.remove()},
  fail(k){const l=$('#load');if(l){l.removeAttribute('data-t');l.textContent=T[st.lang][k]}}};
 render();
-setTimeout(()=>{if(!window.__v3)window.VZ.fail('cdn')},20000);
+if(PHOTO_ONLY){const l=$('#load');if(l)l.remove();const cr=$('#cr3d');if(cr)cr.hidden=true}
+else{const m=document.createElement('script');m.type='module';m.textContent=$('#v3src').textContent;document.body.appendChild(m);
+ setTimeout(()=>{if(!window.__v3)window.VZ.fail('cdn')},20000)}
 }
 </script>
 
 <script type="importmap">
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}
 </script>
-<script type="module">
+<script type="text/x-3d" id="v3src">
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {mergeGeometries,toCreasedNormals} from 'three/addons/utils/BufferGeometryUtils.js';
