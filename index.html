@@ -288,7 +288,7 @@ const VZ=window.VZ,st=VZ.state,stage=document.getElementById('stage');
 let R;
 try{R=new THREE.WebGLRenderer({antialias:true,alpha:true})}catch(e){VZ.fail('nogl');throw e}
 R.setPixelRatio(Math.min(devicePixelRatio,2));
-R.toneMapping=THREE.NeutralToneMapping;R.toneMappingExposure=.9;
+R.toneMapping=THREE.NeutralToneMapping;R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.shadowMap.autoUpdate=false; // the car stands still: redraw the sun shadow only when it changesR.toneMappingExposure=.9;
 stage.prepend(R.domElement);
 const scene=new THREE.Scene();
 const pm=new THREE.PMREMGenerator(R);
@@ -331,31 +331,34 @@ R.domElement.addEventListener('touchstart',e=>{try{for(const t of e.touches)if(o
 Object.assign(ctl,{enableDamping:true,enablePan:false,maxPolarAngle:Math.PI/2-.04,minDistance:1.4,maxDistance:18,autoRotateSpeed:.6});
 // The sun, matching the bright spot in the sky reflections, and a haze that swallows the far ground.
 const key=new THREE.DirectionalLight('#fff1dc',1.8);key.position.copy(SUN).multiplyScalar(8);scene.add(key);
+// The sun casts the car's shadow on the floor, falling away from the bright spot in the sky.
+key.castShadow=true;key.shadow.mapSize.set(2048,2048);Object.assign(key.shadow.camera,{left:-3.6,right:3.6,top:3.6,bottom:-3.6,near:2,far:14});key.shadow.camera.updateProjectionMatrix();key.shadow.bias=-.0004;key.shadow.normalBias=.02;key.shadow.radius=3;
 scene.fog=new THREE.Fog(HAZE,12,40);R.toneMappingExposure=.95;
 
 const canvasTex=(draw,n=256)=>{const c=document.createElement('canvas');c.width=c.height=n;draw(c.getContext('2d'),n);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t};
 const radTex=stops=>canvasTex((g,n)=>{const gr=g.createRadialGradient(n/2,n/2,0,n/2,n/2,n/2);stops.forEach(([o,c])=>gr.addColorStop(o,c));g.fillStyle=gr;g.fillRect(0,0,n,n)});
 const floor=new THREE.Mesh(new THREE.CircleGeometry(4.6,96),new THREE.MeshStandardMaterial({color:'#9a968f',metalness:0,roughness:.9,envMapIntensity:.7}));
-floor.rotation.x=-Math.PI/2;floor.scale.setScalar(12);scene.add(floor);
+floor.rotation.x=-Math.PI/2;floor.scale.setScalar(12);floor.receiveShadow=true;scene.add(floor);
+const sunShade=new THREE.Mesh(new THREE.CircleGeometry(9,64),new THREE.ShadowMaterial({opacity:.32}));sunShade.rotation.x=-Math.PI/2;sunShade.position.y=.003;sunShade.receiveShadow=true;scene.add(sunShade);
 const shadow=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({map:radTex([[0,'rgba(0,0,0,.92)'],[.55,'rgba(0,0,0,.6)'],[1,'rgba(0,0,0,0)']]),transparent:true,depthWrite:false}));
-shadow.rotation.x=-Math.PI/2;shadow.position.y=.006;scene.add(shadow);shadow.material.opacity=.7;
+shadow.rotation.x=-Math.PI/2;shadow.position.y=.006;scene.add(shadow);shadow.material.opacity=.3;
 // Contact shadow: the car seen from below as a depth picture, blurred, laid on the floor. Redrawn only when the car or wheels change.
 const shRT=[0,1].map(()=>{const t=new THREE.WebGLRenderTarget(512,256);t.texture.generateMipmaps=false;return t});
 const cshadow=new THREE.Mesh(new THREE.PlaneGeometry(1,1).rotateX(Math.PI/2),new THREE.MeshBasicMaterial({map:shRT[0].texture,transparent:true,depthWrite:false,side:THREE.DoubleSide}));
 cshadow.position.y=.009;cshadow.renderOrder=1;scene.add(cshadow);
-const shCam=new THREE.OrthographicCamera(-1,1,1,-1,0,1.1);shCam.rotation.x=Math.PI/2;
+const shCam=new THREE.OrthographicCamera(-1,1,1,-1,0,.7);shCam.rotation.x=Math.PI/2;
 const shDepth=new THREE.MeshDepthMaterial();shDepth.depthTest=shDepth.depthWrite=false;
-shDepth.onBeforeCompile=s=>{s.fragmentShader=s.fragmentShader.replace('gl_FragColor = vec4( vec3( 1.0 - fragCoordZ ), opacity );','gl_FragColor = vec4( vec3( 0.0 ), pow( 1.0 - fragCoordZ, 1.7 ) * 1.25 );')};
+shDepth.onBeforeCompile=s=>{s.fragmentShader=s.fragmentShader.replace('gl_FragColor = vec4( vec3( 1.0 - fragCoordZ ), opacity );','gl_FragColor = vec4( vec3( 0.0 ), pow( 1.0 - fragCoordZ, 2.4 ) * 1.5 );')};
 const hBlur=new THREE.ShaderMaterial(HorizontalBlurShader),vBlur=new THREE.ShaderMaterial(VerticalBlurShader);hBlur.depthTest=vBlur.depthTest=false;
 const fsq=new FullScreenQuad();
 function blurPass(src,dst,m,k,a){m.uniforms.tDiffuse.value=src.texture;m.uniforms[k].value=a;fsq.material=m;R.setRenderTarget(dst);R.clear();fsq.render(R)}
 function updShadow(){
  if(!carG)return;const sx=car.L*1.4,sz=car.W*1.75;
  Object.assign(shCam,{left:-sx/2,right:sx/2,top:sz/2,bottom:-sz/2});shCam.updateProjectionMatrix();cshadow.scale.set(sx,1,sz);
- const hide=[floor,shadow,cshadow].filter(o=>o.visible);hide.forEach(o=>o.visible=false);
+ const hide=[floor,sunShade,shadow,cshadow].filter(o=>o.visible);hide.forEach(o=>o.visible=false);
  const cc=R.getClearColor(new THREE.Color()),ca=R.getClearAlpha();R.setClearColor(0,0);
  scene.overrideMaterial=shDepth;R.setRenderTarget(shRT[0]);R.clear();R.render(scene,shCam);scene.overrideMaterial=null;
- for(const a of [2.6,1.1]){blurPass(shRT[0],shRT[1],hBlur,'h',a/512);blurPass(shRT[1],shRT[0],vBlur,'v',a/256)}
+ for(const a of [1.5,.6]){blurPass(shRT[0],shRT[1],hBlur,'h',a/512);blurPass(shRT[1],shRT[0],vBlur,'v',a/256)}
  R.setRenderTarget(null);R.setClearColor(cc,ca);hide.forEach(o=>o.visible=true);
 }
 
@@ -577,7 +580,7 @@ function setWheels(){
  const tpl=getWheel(st.wheel,st.size);
  const tf=car.tf??car.W/2-.17,tr=car.tr??car.W/2-.17;
  for(const [ax,side,steer,t] of [[car.a1,1,.12,tf],[car.a1,-1,.12,tf],[car.a2,1,0,tr],[car.a2,-1,0,tr]]){const w=tpl.clone();w.position.set(ax,TR,side*t);w.rotation.y=(side<0?Math.PI:0)+steer;carG.add(w);wheels.push(w)}
- carG.updateMatrixWorld(true);updShadow();
+ carG.traverse(o=>{if(o.isMesh)o.castShadow=!o.material.transparent});carG.updateMatrixWorld(true);R.shadowMap.needsUpdate=true;updShadow();
 }
 let loader=null,carReq=0;
 async function modelCar(c){
@@ -610,7 +613,7 @@ async function setCar(){
  if(req!==carReq)return false;
  if(carG)scene.remove(carG);
  car=c;carG=g;scene.add(carG);
- shadow.scale.set(car.L*1.25,car.W*1.9,1);setPaint();setWheels();return true;
+ shadow.scale.set(car.L*1.08,car.W*1.25,1);setPaint();setWheels();return true;
 }
 function view(n,instant){
  viewName=n;const tgt=new THREE.Vector3(0,car.H?Math.min(.85,car.H*.5):.85,0),dir=new THREE.Vector3();let sx=car.L*1.32,sy=2.5;
