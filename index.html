@@ -55,7 +55,7 @@ html[lang=ar] h1{font:700 clamp(26px,3.2vw,40px)/1.2 "IBM Plex Sans Arabic",sans
 html[lang=ar] .grp h2{font-family:"IBM Plex Sans Arabic",sans-serif}
 .grp h2 b{color:var(--ink);font-weight:600;text-align:end}
 .opts{display:grid;gap:8px}
-.cars{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cars{grid-template-columns:repeat(3,minmax(0,1fr))}
 .busy{position:absolute;inset-inline-start:50%;top:50%;transform:translate(-50%,-50%);padding:8px 14px;border-radius:999px;background:#0b0a0fd9;border:1px solid var(--line);color:var(--ink);font-size:14px;pointer-events:none}
 footer .cr a{color:inherit}
 .wheels{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -154,7 +154,7 @@ body{padding-bottom:76px}
 <footer>
   <span data-t="foot">Concept prototype. Not made or endorsed by Valenzo.</span>
   <a href="https://www.instagram.com/valenzo.qa/" target="_blank" rel="noopener">Valenzo on Instagram</a>
-  <span class="cr"><span data-t="credit">Car 3D models</span> <span data-t="credit2">(wheels and paint changed)</span>: <span dir="ltr">Porsche 911 Carrera 4S: <a href="https://sketchfab.com/3d-models/free-porsche-911-carrera-4s-d01b254483794de3819786d93e0e1ebf" target="_blank" rel="noopener">“(FREE) Porsche 911 Carrera 4S”</a> by Karol Miklas, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a> · Audi Q5: “SUV” by eTeks and Scopia, from the <a href="https://www.sweethome3d.com/license/" target="_blank" rel="noopener">Sweet Home 3D library</a>, <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a> · Porsche 911 GT3 and BMW 1M: author unknown</span></span>
+  <span class="cr"><span data-t="credit">Car 3D models</span> <span data-t="credit2">(wheels and paint changed)</span>: <span dir="ltr">Porsche 911 Carrera 4S: <a href="https://sketchfab.com/3d-models/free-porsche-911-carrera-4s-d01b254483794de3819786d93e0e1ebf" target="_blank" rel="noopener">“(FREE) Porsche 911 Carrera 4S”</a> by Karol Miklas, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a> · Porsche 911 GT3 and BMW 1M: author unknown</span></span>
 </footer>
 
 <div class="bar"><span id="barTxt"></span><button class="btn wa" data-k="copy" data-t="copy">Copy build</button></div>
@@ -164,7 +164,7 @@ body{padding-bottom:76px}
 const T={
 en:{cbrand:'Wheel configurator concept',tag:'A website idea for Valenzo. Not their official site.',qlbl:'On Valenzo’s real site, a WhatsApp button would send them:',foot:'Concept prototype. Not made or endorsed by Valenzo.',car:'Car',paint:'Car colour',wheel:'Wheel design',fin:'Wheel finish',size:'Rim size',
 side:'Side',front:'¾ front',rear:'¾ rear',close:'Wheel close-up',spin:'Spin',
-hint:'Drag to turn, pinch or scroll to zoom',proto:'Concept, not Valenzo’s official site · stand-in car shapes',
+hint:'Drag to turn, pinch or scroll to zoom',proto:'Concept, not Valenzo’s official site',
 load:'Loading the 3D studio…',loadCar:'Loading the car…',credit:'Car 3D models',credit2:'(wheels and paint changed)',nogl:'This browser has 3D (WebGL) turned off, so the studio can’t show.',cdn:'The 3D studio couldn’t load. Check the connection and reload.',
 quote:'Get a quote on WhatsApp',quoteS:'Get a quote',copy:'Copy build',copied:'Copied',nocopy:'Copy didn’t work here. Select the text above instead.',
 aboutH:'Every set is forged for your car',
@@ -185,14 +185,6 @@ sample:'نص تجريبي وأسماء تصاميم مؤقتة. توضع هنا 
 };
 const P=(c,m,en,ar)=>({c,m,n:{en,ar}});
 const CARS=[
-{id:'b8',name:{en:'Denza B8',ar:'دينزا B8'},L:5.2,W:2.0,wb:2.95,fo:.98,sill:.52,bf:.46,br:.5,belt:1.2,hood:1.14,nose:.08,cowl:.62,rake:.6,roof:1.88,rrake:.1,bev:.04,gh:.88,arch:'sq',
- paints:[P('#0e0f12','met','Black','أسود'),P('#e7e6e1','sol','Pearl white','أبيض لؤلؤي'),P('#8a8f94','met','Mist grey','رمادي فاتح'),P('#b7a383','sol','Sand','رملي'),P('#2e3a31','met','Forest green','أخضر غامق')]},
-{id:'lx',name:{en:'Lexus LX600 2026',ar:'لكزس LX600 2026'},L:5.1,W:1.99,wb:2.85,fo:.95,sill:.5,bf:.44,br:.5,belt:1.16,hood:1.08,nose:.2,cowl:.7,rake:.78,roof:1.84,rrake:.26,bev:.07,gh:.85,
- paints:[P('#ebeae5','sol','Pearl white','أبيض لؤلؤي'),P('#b8bbc0','met','Silver','فضي'),P('#4a4d52','met','Graphite','رمادي غامق'),P('#0b0b0d','met','Black','أسود'),P('#1a2536','met','Deep blue','أزرق داكن')]},
-{id:'g',name:{en:'Mercedes G-Class 2026',ar:'مرسيدس G-Class 2026'},L:4.82,W:1.93,wb:2.89,fo:.78,sill:.52,bf:.5,br:.52,belt:1.24,hood:1.2,nose:.04,cowl:.4,rake:.3,roof:1.94,rrake:.03,bev:.025,gh:.9,
- paints:[P('#0a0a0c','met','Black','أسود'),P('#ecebe7','sol','White','أبيض'),P('#6e7276','met','Grey','رمادي'),P('#4e523f','mat','Olive','زيتي'),P('#c3b59b','mat','Sand','رملي')]},
-{id:'q5',name:{en:'Audi Q5',ar:'أودي Q5'},model:'models/q5.glb',objfix:true,wh:{cy:-56.55,R:36.95,zf:361.99,zr:81.39,xf:95.2,xr:95.2},
- paints:[P('#efeeea','sol','Glacier white','أبيض'),P('#bfc2c6','met','Florett silver','فضي'),P('#0b0b0d','met','Mythos black','أسود'),P('#55585c','met','Daytona grey','رمادي'),P('#1d3557','met','Navarra blue','أزرق')]},
 {id:'p911',name:{en:'Porsche 911 Carrera 4S',ar:'بورشه 911 كاريرا 4S'},model:'models/porsche911.glb',front:'Cylinder001',rear:'Cylinder000',tyre:'rubber',hideMat:['coat'],
  paints:[P('#c4c6ca','met','GT silver','فضي GT'),P('#b0141c','sol','Guards red','أحمر'),P('#0b0b0d','met','Black','أسود'),P('#ecebe7','sol','White','أبيض'),P('#1c3664','met','Gentian blue','أزرق')]},
 {id:'gt3',name:{en:'Porsche 911 GT3',ar:'بورشه 911 GT3'},model:'models/gt3.glb',objfix:true,wh:{cy:-29.2,R:36.84,zf:123.09,zr:-123.39,xf:90.1,xr:93.3},
@@ -227,7 +219,7 @@ const KEY='valenzo-cfg-v1';
 const loadSaved=()=>{try{const o=JSON.parse(localStorage.getItem(KEY)||'{}');return o&&typeof o==='object'?o:{}}catch(e){return {}}};
 const sv=loadSaved();
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const st={car:CAR_BY[sv.car]?sv.car:'lx',wheel:DES_BY[sv.wheel]?sv.wheel:'halo',fin:FIN_BY[sv.fin]?sv.fin:'bronze',size:SIZE_BY[sv.size]?sv.size:23,lang:sv.lang==='ar'?'ar':'en',paint:0,spin:!RM,view:'front'};
+const st={car:CAR_BY[sv.car]?sv.car:'p911',wheel:DES_BY[sv.wheel]?sv.wheel:'halo',fin:FIN_BY[sv.fin]?sv.fin:'bronze',size:SIZE_BY[sv.size]?sv.size:23,lang:sv.lang==='ar'?'ar':'en',paint:0,spin:!RM,view:'front'};
 st.paint=Number.isInteger(sv.paint)&&sv.paint>=0&&sv.paint<CAR_BY[st.car].paints.length?sv.paint:0;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({car:st.car,paint:st.paint,wheel:st.wheel,fin:st.fin,size:st.size,lang:st.lang}))}catch(e){}};
 const $=s=>document.querySelector(s);
