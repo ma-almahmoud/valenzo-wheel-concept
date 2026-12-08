@@ -288,7 +288,7 @@ const VZ=window.VZ,st=VZ.state,stage=document.getElementById('stage');
 let R;
 try{R=new THREE.WebGLRenderer({antialias:true,alpha:true})}catch(e){VZ.fail('nogl');throw e}
 R.setPixelRatio(Math.min(devicePixelRatio,2));
-R.toneMapping=THREE.NeutralToneMapping;R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.shadowMap.autoUpdate=false; // the car stands still: redraw the sun shadow only when it changesR.toneMappingExposure=.9;
+R.toneMapping=THREE.NeutralToneMapping;R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.shadowMap.autoUpdate=false;R.toneMappingExposure=.9; // the car stands still: the sun shadow is redrawn only when it changes
 stage.prepend(R.domElement);
 const scene=new THREE.Scene();
 const pm=new THREE.PMREMGenerator(R);
