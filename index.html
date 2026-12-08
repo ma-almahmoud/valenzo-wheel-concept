@@ -18,7 +18,11 @@
 :root,:root[data-theme]{color-scheme:dark;--bg:#0b0a0f;--panel:#13111a;--line:#2a2636;--ink:#f2eff7;--mute:#a7a0b6;--vio:#8b5cf6;--vio2:#b9a0ff}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+/* The page scrolls inside #page, not the document, so Chrome on Android never slides its address bar in and out.
+   (Sliding it while the car is being turned can leave every tap offset by the bar's height.) */
+html,body{height:100%;overflow:hidden}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
+#page{height:100%;overflow-y:auto;overflow-x:clip;overscroll-behavior-y:contain}
 html[lang=ar] body{font-family:"IBM Plex Sans Arabic",Inter,system-ui,sans-serif}
 a{color:var(--vio2)}
 button{font:inherit;color:inherit}
@@ -96,12 +100,13 @@ footer{border-top:1px solid var(--line);padding:18px max(4vw,16px);display:flex;
 .bar{display:flex;position:fixed;inset-inline:0;bottom:0;z-index:5;gap:12px;align-items:center;justify-content:space-between;padding:10px max(4vw,16px) calc(10px + env(safe-area-inset-bottom,0px));background:#0b0a0ff2;border-top:1px solid var(--line)}
 .bar span{font-size:14px}
 .bar .btn{min-height:44px;flex:none}
-body{padding-bottom:76px}
+#page{padding-bottom:76px}
 }
 @media(max-width:600px){.tag{display:none}.logo{font-size:18px}.pill.a{display:none}.pill.b{font-size:11px;padding:3px 9px;bottom:8px;inset-inline-end:8px;background:#0b0a0f99}.stage{height:clamp(200px,58vw,280px);min-height:0}.chip.spin{margin-inline-start:0}.cars .opt{font-size:13px}}
 </style>
 </head>
 <body>
+<div id="page">
 <header>
   <div class="brand"><span class="logo" data-t="cbrand">Wheel configurator concept</span><span class="tag" data-t="tag">A website idea for Valenzo. Not their official site.</span></div>
   <div class="lang" role="group" aria-label="Language">
@@ -157,6 +162,7 @@ body{padding-bottom:76px}
   <span class="cr"><span data-t="credit">Car 3D models</span> <span data-t="credit2">(wheels and paint changed)</span>: <span dir="ltr">Porsche 911 GT3 and BMW 1M: author unknown</span> · <span dir="ltr">Sky: <a href="https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky" target="_blank" rel="noopener">Kloofendal 48d Partly Cloudy</a>, Poly Haven (CC0)</span></span>
 </footer>
 
+</div>
 <div class="bar"><span id="barTxt"></span><button class="btn wa" data-k="copy" data-t="copy">Copy build</button></div>
 
 <script>
