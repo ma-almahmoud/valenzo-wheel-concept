@@ -53,6 +53,28 @@ html[lang=ar] h1{font:700 clamp(26px,3.2vw,40px)/1.2 "IBM Plex Sans Arabic",sans
 .chip{all:unset;box-sizing:border-box;cursor:pointer;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--panel);font-size:14px;display:inline-flex;align-items:center;gap:8px}
 .chip[aria-pressed=true]{border-color:var(--vio);color:#fff;background:#1c1530}
 .chip.spin{margin-inline-start:auto}
+.pill{z-index:2}
+.mode{display:inline-flex;gap:2px;padding:3px;border:1px solid var(--line);border-radius:999px;background:var(--panel)}
+.mode .chip{min-height:38px;border-color:transparent;background:none}
+.mode .chip[aria-pressed=true]{background:#1c1530;border-color:var(--vio)}
+.stage.photo{height:auto;aspect-ratio:16/9;min-height:0;background:#0b0a0f}
+.stage.photo .pill.a,.stage.photo .busy{display:none}
+.ph{position:absolute;inset:0;z-index:1;display:none;outline:none;touch-action:pan-y}
+.stage.photo .ph{display:block}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;user-select:none;-webkit-user-drag:none}
+.ph .cap{inset-inline-start:12px;top:12px;color:var(--ink)}
+.ph .nav{all:unset;box-sizing:border-box;position:absolute;top:50%;z-index:2;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;background:#0b0a0fb8;border:1px solid #ffffff2e;display:grid;place-items:center;cursor:pointer;color:#fff}
+.ph .nav:hover{background:#1c1530}
+.ph .nav:focus-visible,.ph:focus-visible{outline:2px solid var(--vio2);outline-offset:-2px}
+.ph .prev{inset-inline-start:10px}.ph .next{inset-inline-end:10px}
+html[dir=rtl] .ph .nav svg{transform:scaleX(-1)}
+.ph .none{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:12px;padding:20px;text-align:center;color:var(--mute)}
+.ph .none p{margin:0;max-width:36ch}
+.thumbs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.thumb{all:unset;box-sizing:border-box;cursor:pointer;flex:none;width:72px;height:41px;border-radius:8px;overflow:hidden;border:2px solid transparent;opacity:.7}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb[aria-pressed=true]{border-color:var(--vio2);opacity:1}
+.thumb:focus-visible{outline:2px solid var(--vio2)}
 .panel{display:grid;gap:14px}
 .grp{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--panel)}
 .grp h2{font:500 14px/1.3 Inter,sans-serif;color:var(--mute);margin:0 0 10px;display:flex;justify-content:space-between;gap:12px}
@@ -102,7 +124,7 @@ footer{border-top:1px solid var(--line);padding:18px max(4vw,16px);display:flex;
 .bar .btn{min-height:44px;flex:none}
 #page{padding-bottom:76px}
 }
-@media(max-width:600px){.tag{display:none}.logo{font-size:18px}.pill.a{display:none}.pill.b{font-size:11px;padding:3px 9px;bottom:8px;inset-inline-end:8px;background:#0b0a0f99}.stage{height:clamp(200px,58vw,280px);min-height:0}.chip.spin{margin-inline-start:0}.cars .opt{font-size:13px}}
+@media(max-width:600px){.stage.photo{height:auto}.thumb{width:56px;height:32px}.tag{display:none}.logo{font-size:18px}.pill.a{display:none}.pill.b{font-size:11px;padding:3px 9px;bottom:8px;inset-inline-end:8px;background:#0b0a0f99}.stage{height:clamp(200px,58vw,280px);min-height:0}.chip.spin{margin-inline-start:0}.cars .opt{font-size:13px}}
 </style>
 </head>
 <body>
@@ -125,6 +147,7 @@ footer{border-top:1px solid var(--line);padding:18px max(4vw,16px);display:flex;
     <div class="left">
       <div class="stage" id="stage">
         <div class="load" id="load" data-t="load">Loading the 3D view…</div>
+        <div class="ph" id="ph" tabindex="0"></div>
         <span class="pill a" data-t="hint">Drag to turn, pinch or scroll to zoom</span>
         <span class="pill b" data-t="proto">Concept, not Valenzo’s official site</span>
       </div>
@@ -170,6 +193,8 @@ footer{border-top:1px solid var(--line);padding:18px max(4vw,16px);display:flex;
 const T={
 en:{cbrand:'Wheel configurator concept',tag:'A website idea for Valenzo. Not their official site.',qlbl:'On Valenzo’s real site, a WhatsApp button would send them:',foot:'Concept prototype. Not made or endorsed by Valenzo.',car:'Car',paint:'Car colour',wheel:'Wheel design',fin:'Wheel finish',size:'Rim size',
 side:'Side',front:'¾ front',rear:'¾ rear',close:'Wheel close-up',spin:'Spin',
+mode3d:'3D',modePh:'Photos',phNone:'Photos aren’t made for this build yet.',phHave:'Photos so far: Porsche 911 GT3 in black, V-02 Strada in polished silver.',phGo:'Show that build',phAI:'AI render',prev:'Previous photo',next:'Next photo',
+ph:['¾ front','Side','¾ rear','Low ¾ front','Front wheel','Rear wheel'],
 hint:'Drag to turn, pinch or scroll to zoom',proto:'Concept, not Valenzo’s official site',
 load:'Loading the 3D view…',loadCar:'Loading the car…',credit:'Car 3D models',credit2:'(wheels and paint changed)',nogl:'This browser has 3D (WebGL) turned off, so the 3D view can’t show.',cdn:'The 3D view couldn’t load. Check the connection and reload.',
 quote:'Get a quote on WhatsApp',quoteS:'Get a quote',copy:'Copy build',copied:'Copied',nocopy:'Copy didn’t work here. Select the text above instead.',
@@ -180,6 +205,8 @@ a3h:'How to order',s1:'Pick the design, finish and size here.',s2:'Send the buil
 sample:'Sample text and placeholder design names. Valenzo’s own lead times, prices, warranty and WhatsApp number go here.'},
 ar:{cbrand:'فكرة مُعِدّ الجنوط',tag:'فكرة موقع لفالينزو، وليس موقعهم الرسمي.',qlbl:'في موقع فالينزو الحقيقي، يرسل زر واتساب لهم هذه الرسالة:',foot:'نموذج تجريبي، ليس من إعداد فالينزو أو باعتماد منها.',car:'السيارة',paint:'لون السيارة',wheel:'تصميم الجنط',fin:'لون الجنط',size:'مقاس الجنط',
 side:'جانبي',front:'أمامي ¾',rear:'خلفي ¾',close:'الجنط عن قرب',spin:'تدوير',
+mode3d:'ثلاثي الأبعاد',modePh:'صور',phNone:'لم تُجهَّز صور لهذا التصميم بعد.',phHave:'الصور المتوفرة حالياً: بورشه 911 GT3 باللون الأسود مع جنط V-02 سترادا فضي مصقول.',phGo:'اعرض هذا التصميم',phAI:'صورة بالذكاء الاصطناعي',prev:'الصورة السابقة',next:'الصورة التالية',
+ph:['أمامي ¾','جانبي','خلفي ¾','أمامي ¾ منخفض','الجنط الأمامي','الجنط الخلفي'],
 hint:'اسحب لتدوير السيارة، وكبّر بإصبعين',proto:'فكرة تجريبية، ليست موقع فالينزو الرسمي',
 load:'جارٍ تحميل العرض ثلاثي الأبعاد…',loadCar:'جارٍ تحميل السيارة…',credit:'نماذج السيارات ثلاثية الأبعاد',credit2:'(مع تغيير الجنوط واللون)',nogl:'العرض ثلاثي الأبعاد (WebGL) متوقف في هذا المتصفح.',cdn:'تعذّر تحميل العرض ثلاثي الأبعاد. تحقّق من الاتصال وأعد التحميل.',
 quote:'اطلب عرض سعر عبر واتساب',quoteS:'اطلب السعر',copy:'نسخ المواصفات',copied:'تم النسخ',nocopy:'تعذّر النسخ هنا. حدّد النص أعلاه وانسخه.',
@@ -235,6 +262,29 @@ const msg=()=>{const L=st.lang,c=CAR_BY[st.car],d=DES_BY[st.wheel],f=FIN_BY[st.f
  return L==='ar'?`مرحباً فالينزو، أرغب بعرض سعر: جنط ${d.code} ${d.name.ar}، ${f.n.ar}، مقاس ${st.size} إنش، لسيارة ${c.name.ar} (${p.n.ar}).`
  :`Hi Valenzo, I’d like a quote: ${d.code} ${d.name.en}, ${f.n.en}, ${st.size}-inch, for a ${c.name.en} (${p.n.en}).`};
 const VIEWS=['side','front','rear','close'];
+// Rendered photo sets, one per build (car|paint index|wheel|finish). Shots match T[lang].ph labels by order.
+const PH={'gt3|3|strada|silver':{dir:'photos/gt3-black-strada-silver/',shots:['1-front34','2-side','3-rear34','4-low34','5-wheel-front','6-wheel-rear']}};
+const PH_DEFAULT={car:'gt3',paint:3,wheel:'strada',fin:'silver',size:20};
+st.mode='3d';st.phI=0;
+const phSet=()=>PH[`${st.car}|${st.paint}|${st.wheel}|${st.fin}`];
+function renderPhoto(){
+ const t=T[st.lang],c=CAR_BY[st.car],on=st.mode==='photo',ph=$('#ph');
+ $('#stage').classList.toggle('photo',on);
+ if(!on){ph.innerHTML='';return}
+ const set=phSet();
+ if(!set){ph.innerHTML=`<div class="none"><p>${t.phNone}</p><p>${t.phHave}</p><button class="btn ghost" data-k="phgo">${t.phGo}</button></div>`;return}
+ const n=set.shots.length;st.phI=(st.phI%n+n)%n;
+ const src=i=>set.dir+set.shots[i]+'.jpg',lab=t.ph[st.phI];
+ const arrow='<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+ ph.innerHTML=`<img src="${src(st.phI)}" alt="${c.name[st.lang]}, ${lab}" draggable="false"><span class="pill cap">${lab} · ${st.phI+1}/${n} · ${t.phAI}</span>`+
+  `<button class="nav prev" data-k="ph" data-v="-1" aria-label="${t.prev}" style="transform:translateY(-50%) scaleX(-1)">${arrow}</button><button class="nav next" data-k="ph" data-v="1" aria-label="${t.next}">${arrow}</button>`;
+ for(const d of [1,-1]){const im=new Image();im.src=src((st.phI+d+n)%n)}
+}
+{const ph=$('#ph');let x0=null;
+ ph.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;x0=e.clientX});
+ ph.addEventListener('pointerup',e=>{if(x0==null)return;const dx=e.clientX-x0;x0=null;if(Math.abs(dx)<40)return;const fwd=(dx<0)!==(st.lang==='ar');st.phI+=fwd?1:-1;render()});
+ ph.addEventListener('keydown',e=>{if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;e.preventDefault();const fwd=(e.key==='ArrowRight')!==(st.lang==='ar');st.phI+=fwd?1:-1;render()});
+}
 function render(){
  const L=st.lang,t=T[L],c=CAR_BY[st.car],d=DES_BY[st.wheel],f=FIN_BY[st.fin],s=SIZE_BY[st.size],p=c.paints[st.paint];
  const h=document.documentElement;h.lang=L;h.dir=L==='ar'?'rtl':'ltr';
@@ -243,7 +293,12 @@ function render(){
  $('#title').textContent=L==='ar'?`${d.code} ${d.name.ar} على ${c.name.ar}`:`${d.code} ${d.name.en} on the ${c.name.en}`;
  const ty='⁨'+s.t.replace(' ',' ')+'⁩';
  $('#spec').textContent=L==='ar'?`${f.n.ar} · ${s.in} إنش · إطارات ${ty}، جدار ${s.w} ملم`:`${f.n.en} · ${s.in}-inch · ${ty} tyres, ${s.w} mm sidewall`;
- $('#views').innerHTML=VIEWS.map(v=>`<button class="chip" data-k="view" data-v="${v}" aria-pressed="${st.view===v&&!st.spin}">${t[v]}</button>`).join('')+`<button class="chip spin" data-k="spin" aria-pressed="${st.spin}">${t.spin}</button>`;
+ const modeSw=`<span class="mode" role="group"><button class="chip" data-k="mode" data-v="3d" aria-pressed="${st.mode==='3d'}">${t.mode3d}</button><button class="chip" data-k="mode" data-v="photo" aria-pressed="${st.mode==='photo'}">${t.modePh}</button></span>`;
+ const set=phSet();
+ $('#views').innerHTML=modeSw+(st.mode==='3d'
+  ?VIEWS.map(v=>`<button class="chip" data-k="view" data-v="${v}" aria-pressed="${st.view===v&&!st.spin}">${t[v]}</button>`).join('')+`<button class="chip spin" data-k="spin" aria-pressed="${st.spin}">${t.spin}</button>`
+  :(set?`<div class="thumbs">${set.shots.map((s,i)=>`<button class="thumb" data-k="phi" data-v="${i}" aria-pressed="${i===st.phI}" aria-label="${t.ph[i]}"><img src="${set.dir+s}-t.jpg" alt="" loading="lazy"></button>`).join('')}</div>`:''));
+ renderPhoto();
  $('#cars').innerHTML=CARS.map(x=>`<button class="opt" data-k="car" data-v="${x.id}" aria-pressed="${x.id===st.car}">${x.name[L]}</button>`).join('');
  $('#paints').innerHTML=c.paints.map((x,i)=>`<button class="dot" data-k="paint" data-v="${i}" aria-pressed="${i===st.paint}" aria-label="${x.n[L]}" title="${x.n[L]}"><i style="background:${x.c}"></i></button>`).join('');
  $('#vPaint').textContent=p.n[L];
@@ -261,6 +316,11 @@ document.addEventListener('click',e=>{
  const k=b.dataset.k,v=b.dataset.v,api=window.__v3;
  if(k==='lang'){st.lang=v;save();render();return}
  if(k==='view'){st.view=v;st.spin=false;render();if(api){api.spin(false);api.view(v)}return}
+ if(k==='mode'){if(st.mode===v)return;st.mode=v;render();if(api)api.pause(v==='photo');return}
+ if(k==='ph'){st.phI+=+v;render();return}
+ if(k==='phi'){st.phI=+v;render();return}
+ if(k==='phgo'){const D=PH_DEFAULT,carCh=st.car!==D.car;Object.assign(st,D);st.phI=0;save();render();
+  if(api){if(carCh)api.apply('car');else{api.apply('paint');api.apply('wheel')}api.apply('fin');api.apply('size')}return}
  if(k==='spin'){st.spin=!st.spin;render();if(api)api.spin(st.spin);return}
  if(k==='copy'){const t=T[st.lang];Promise.resolve().then(()=>navigator.clipboard.writeText(msg())).then(()=>{b.textContent=t.copied;setTimeout(()=>b.textContent=T[st.lang].copy,1600)}).catch(()=>{b.textContent=t.nocopy});return}
  const val=(k==='paint'||k==='size')?+v:v;
@@ -638,14 +698,16 @@ const ro=new ResizeObserver(size);ro.observe(stage);size();
 
 const CARS0=Object.values(VZ.CAR_BY);
 await setCar();setFin();view(viewName,true);ctl.autoRotate=st.spin;
-R.setAnimationLoop(now=>{
+const loop3=now=>{
  if(tw){const t=Math.min(1,(now-tw.s)/850),e=1-(1-t)**3;cam.position.lerpVectors(tw.p0,tw.p1,e);ctl.target.lerpVectors(tw.t0,tw.t1,e);if(t>=1)tw=null}
  ctl.update();R.render(scene,cam);
-});
+};
+R.setAnimationLoop(st.mode==='photo'?null:loop3);
 window.__v3={
  apply(k){if(k==='car'){setCar().then(ok=>{if(ok)view(viewName,false)})}else if(k==='paint')setPaint();else if(k==='wheel'||k==='size')setWheels();else if(k==='fin')setFin()},
  view(n){view(n,false)},
- spin(on){ctl.autoRotate=on}
+ spin(on){ctl.autoRotate=on},
+ pause(on){R.setAnimationLoop(on?null:loop3)}
 };
 VZ.ready();
 </script>
