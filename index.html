@@ -112,7 +112,7 @@ body{padding-bottom:76px}
 
 <main class="wrap" id="top">
   <div class="head">
-    <h1 id="title">V-01 Halo on the Lexus LX600 2026</h1>
+    <h1 id="title">V-01 Halo on the Porsche 911 GT3</h1>
     <p class="spec" id="spec">Satin bronze · 23-inch</p>
   </div>
 
@@ -185,10 +185,10 @@ sample:'نص تجريبي وأسماء تصاميم مؤقتة. توضع هنا 
 };
 const P=(c,m,en,ar)=>({c,m,n:{en,ar}});
 const CARS=[
-{id:'p911',name:{en:'Porsche 911 Carrera 4S',ar:'بورشه 911 كاريرا 4S'},model:'models/porsche911.glb',front:'Cylinder001',rear:'Cylinder000',tyre:'rubber',hideMat:['coat'],
- paints:[P('#c4c6ca','met','GT silver','فضي GT'),P('#b0141c','sol','Guards red','أحمر'),P('#0b0b0d','met','Black','أسود'),P('#ecebe7','sol','White','أبيض'),P('#1c3664','met','Gentian blue','أزرق')]},
 {id:'gt3',name:{en:'Porsche 911 GT3',ar:'بورشه 911 GT3'},model:'models/gt3.glb',objfix:true,wh:{cy:-29.2,R:36.84,zf:123.09,zr:-123.39,xf:90.1,xr:93.3},
  paints:[P('#f2c200','sol','Racing yellow','أصفر'),P('#b0141c','sol','Guards red','أحمر'),P('#c4c6ca','met','GT silver','فضي GT'),P('#0b0b0d','met','Black','أسود'),P('#1f6fd1','sol','Shark blue','أزرق')]},
+{id:'p911',name:{en:'Porsche 911 Carrera 4S',ar:'بورشه 911 كاريرا 4S'},model:'models/porsche911.glb',front:'Cylinder001',rear:'Cylinder000',tyre:'rubber',hideMat:['coat'],
+ paints:[P('#c4c6ca','met','GT silver','فضي GT'),P('#b0141c','sol','Guards red','أحمر'),P('#0b0b0d','met','Black','أسود'),P('#ecebe7','sol','White','أبيض'),P('#1c3664','met','Gentian blue','أزرق')]},
 {id:'m1',name:{en:'BMW 1M',ar:'بي إم دبليو 1M'},model:'models/bmw1m.glb',objfix:true,wh:{cy:-143.11,R:115.16,zf:539.92,zr:-468.25,xf:339.7,xr:345.1},
  paints:[P('#e0661a','met','Valencia orange','برتقالي'),P('#f1f0ea','sol','Alpine white','أبيض'),P('#0b0b0f','met','Black sapphire','أسود'),P('#5b5e63','met','Space grey','رمادي'),P('#1f3f8f','met','Estoril blue','أزرق')]}
 ];
@@ -215,11 +215,11 @@ const FIN=[
 const SIZES=[{in:19,t:'295/35 R19',w:103},{in:20,t:'305/30 R20',w:92},{in:21,t:'315/25 R21',w:79}];
 const by=a=>Object.fromEntries(a.map(x=>[x.id??x.in,x]));
 const CAR_BY=by(CARS),DES_BY=by(DES),FIN_BY=by(FIN),SIZE_BY=by(SIZES);
-const KEY='valenzo-cfg-v1';
+const KEY='valenzo-cfg-v2';
 const loadSaved=()=>{try{const o=JSON.parse(localStorage.getItem(KEY)||'{}');return o&&typeof o==='object'?o:{}}catch(e){return {}}};
 const sv=loadSaved();
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const st={car:CAR_BY[sv.car]?sv.car:'p911',wheel:DES_BY[sv.wheel]?sv.wheel:'halo',fin:FIN_BY[sv.fin]?sv.fin:'bronze',size:SIZE_BY[sv.size]?sv.size:20,lang:sv.lang==='ar'?'ar':'en',paint:0,spin:!RM,view:'front'};
+const st={car:CAR_BY[sv.car]?sv.car:'gt3',wheel:DES_BY[sv.wheel]?sv.wheel:'halo',fin:FIN_BY[sv.fin]?sv.fin:'bronze',size:SIZE_BY[sv.size]?sv.size:20,lang:sv.lang==='ar'?'ar':'en',paint:0,spin:!RM,view:'front'};
 st.paint=Number.isInteger(sv.paint)&&sv.paint>=0&&sv.paint<CAR_BY[st.car].paints.length?sv.paint:0;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({car:st.car,paint:st.paint,wheel:st.wheel,fin:st.fin,size:st.size,lang:st.lang}))}catch(e){}};
 const $=s=>document.querySelector(s);
