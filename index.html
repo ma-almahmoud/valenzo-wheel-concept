@@ -55,7 +55,9 @@ html[lang=ar] h1{font:700 clamp(26px,3.2vw,40px)/1.2 "IBM Plex Sans Arabic",sans
 html[lang=ar] .grp h2{font-family:"IBM Plex Sans Arabic",sans-serif}
 .grp h2 b{color:var(--ink);font-weight:600;text-align:end}
 .opts{display:grid;gap:8px}
-.cars{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cars{grid-template-columns:repeat(2,minmax(0,1fr))}
+.busy{position:absolute;inset-inline-start:50%;top:50%;transform:translate(-50%,-50%);padding:8px 14px;border-radius:999px;background:#0b0a0fd9;border:1px solid var(--line);color:var(--ink);font-size:14px;pointer-events:none}
+footer .cr a{color:inherit}
 .wheels{grid-template-columns:repeat(2,minmax(0,1fr))}
 .sizes{grid-template-columns:repeat(3,minmax(0,1fr))}
 .opt{all:unset;box-sizing:border-box;cursor:pointer;border:1px solid var(--line);border-radius:10px;padding:10px 8px;min-height:48px;text-align:center;font-size:14px;line-height:1.3;background:#0e0c14;display:grid;place-items:center;align-content:center;gap:4px}
@@ -152,6 +154,7 @@ body{padding-bottom:76px}
 <footer>
   <span data-t="foot">Concept prototype. Not made or endorsed by Valenzo.</span>
   <a href="https://www.instagram.com/valenzo.qa/" target="_blank" rel="noopener">Valenzo on Instagram</a>
+  <span class="cr"><span data-t="credit">Porsche 911 3D model:</span> <a href="https://sketchfab.com/3d-models/free-porsche-911-carrera-4s-d01b254483794de3819786d93e0e1ebf" target="_blank" rel="noopener">“(FREE) Porsche 911 Carrera 4S”</a> by Karol Miklas, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a> <span data-t="credit2">(wheels and paint changed)</span></span>
 </footer>
 
 <div class="bar"><span id="barTxt"></span><button class="btn wa" data-k="copy" data-t="copy">Copy build</button></div>
@@ -162,7 +165,7 @@ const T={
 en:{cbrand:'Wheel configurator concept',tag:'A website idea for Valenzo. Not their official site.',qlbl:'On Valenzo’s real site, a WhatsApp button would send them:',foot:'Concept prototype. Not made or endorsed by Valenzo.',car:'Car',paint:'Car colour',wheel:'Wheel design',fin:'Wheel finish',size:'Rim size',
 side:'Side',front:'¾ front',rear:'¾ rear',close:'Wheel close-up',spin:'Spin',
 hint:'Drag to turn, pinch or scroll to zoom',proto:'Concept, not Valenzo’s official site · stand-in car shapes',
-load:'Loading the 3D studio…',nogl:'This browser has 3D (WebGL) turned off, so the studio can’t show.',cdn:'The 3D studio couldn’t load. Check the connection and reload.',
+load:'Loading the 3D studio…',loadCar:'Loading the car…',credit:'Porsche 911 3D model:',credit2:'(wheels and paint changed)',nogl:'This browser has 3D (WebGL) turned off, so the studio can’t show.',cdn:'The 3D studio couldn’t load. Check the connection and reload.',
 quote:'Get a quote on WhatsApp',quoteS:'Get a quote',copy:'Copy build',copied:'Copied',nocopy:'Copy didn’t work here. Select the text above instead.',
 aboutH:'Every set is forged for your car',
 a1h:'Made to order',a1p:'Each set is forged and machined for one car: its bolt pattern, offset and brake clearance.',
@@ -172,7 +175,7 @@ sample:'Sample text and placeholder design names. Valenzo’s own lead times, pr
 ar:{cbrand:'فكرة مُعِدّ الجنوط',tag:'فكرة موقع لفالينزو، وليس موقعهم الرسمي.',qlbl:'في موقع فالينزو الحقيقي، يرسل زر واتساب لهم هذه الرسالة:',foot:'نموذج تجريبي، ليس من إعداد فالينزو أو باعتماد منها.',car:'السيارة',paint:'لون السيارة',wheel:'تصميم الجنط',fin:'لون الجنط',size:'مقاس الجنط',
 side:'جانبي',front:'أمامي ¾',rear:'خلفي ¾',close:'الجنط عن قرب',spin:'تدوير',
 hint:'اسحب لتدوير السيارة، وكبّر بإصبعين',proto:'فكرة تجريبية، ليست موقع فالينزو الرسمي',
-load:'جارٍ تحميل الاستوديو ثلاثي الأبعاد…',nogl:'العرض ثلاثي الأبعاد (WebGL) متوقف في هذا المتصفح.',cdn:'تعذّر تحميل الاستوديو ثلاثي الأبعاد. تحقّق من الاتصال وأعد التحميل.',
+load:'جارٍ تحميل الاستوديو ثلاثي الأبعاد…',loadCar:'جارٍ تحميل السيارة…',credit:'نموذج بورشه 911 ثلاثي الأبعاد:',credit2:'(مع تغيير الجنوط واللون)',nogl:'العرض ثلاثي الأبعاد (WebGL) متوقف في هذا المتصفح.',cdn:'تعذّر تحميل الاستوديو ثلاثي الأبعاد. تحقّق من الاتصال وأعد التحميل.',
 quote:'اطلب عرض سعر عبر واتساب',quoteS:'اطلب السعر',copy:'نسخ المواصفات',copied:'تم النسخ',nocopy:'تعذّر النسخ هنا. حدّد النص أعلاه وانسخه.',
 aboutH:'كل طقم يُصنع خصيصاً لسيارتك',
 a1h:'حسب الطلب',a1p:'يُطرق كل طقم ويُشغَّل آلياً لسيارة واحدة: توزيع البراغي والأوفست والمسافة عن الفرامل.',
@@ -187,7 +190,9 @@ const CARS=[
 {id:'lx',name:{en:'Lexus LX600 2026',ar:'لكزس LX600 2026'},L:5.1,W:1.99,wb:2.85,fo:.95,sill:.5,bf:.44,br:.5,belt:1.16,hood:1.08,nose:.2,cowl:.7,rake:.78,roof:1.84,rrake:.26,bev:.07,gh:.85,
  paints:[P('#ebeae5','sol','Pearl white','أبيض لؤلؤي'),P('#b8bbc0','met','Silver','فضي'),P('#4a4d52','met','Graphite','رمادي غامق'),P('#0b0b0d','met','Black','أسود'),P('#1a2536','met','Deep blue','أزرق داكن')]},
 {id:'g',name:{en:'Mercedes G-Class 2026',ar:'مرسيدس G-Class 2026'},L:4.82,W:1.93,wb:2.89,fo:.78,sill:.52,bf:.5,br:.52,belt:1.24,hood:1.2,nose:.04,cowl:.4,rake:.3,roof:1.94,rrake:.03,bev:.025,gh:.9,
- paints:[P('#0a0a0c','met','Black','أسود'),P('#ecebe7','sol','White','أبيض'),P('#6e7276','met','Grey','رمادي'),P('#4e523f','mat','Olive','زيتي'),P('#c3b59b','mat','Sand','رملي')]}
+ paints:[P('#0a0a0c','met','Black','أسود'),P('#ecebe7','sol','White','أبيض'),P('#6e7276','met','Grey','رمادي'),P('#4e523f','mat','Olive','زيتي'),P('#c3b59b','mat','Sand','رملي')]},
+{id:'p911',name:{en:'Porsche 911 Carrera 4S',ar:'بورشه 911 كاريرا 4S'},model:'models/porsche911.glb',front:'Cylinder001',rear:'Cylinder000',tyre:'rubber',hideMat:['coat'],
+ paints:[P('#c4c6ca','met','GT silver','فضي GT'),P('#b0141c','sol','Guards red','أحمر'),P('#0b0b0d','met','Black','أسود'),P('#ecebe7','sol','White','أبيض'),P('#1c3664','met','Gentian blue','أزرق')]}
 ];
 const bar=(r1,t1,w1,r2,t2,w2)=>{const A=[r1*Math.cos(t1),r1*Math.sin(t1)],B=[r2*Math.cos(t2),r2*Math.sin(t2)],dx=B[0]-A[0],dy=B[1]-A[1],l=Math.hypot(dx,dy),nx=-dy/l,ny=dx/l;
  return [[A[0]+nx*w1,A[1]+ny*w1],[B[0]+nx*w2,B[1]+ny*w2],[B[0]-nx*w2,B[1]-ny*w2],[A[0]-nx*w1,A[1]-ny*w1]]};
@@ -261,7 +266,7 @@ document.addEventListener('click',e=>{
  st[k]=val;if(k==='car')st.paint=Math.min(st.paint,CAR_BY[val].paints.length-1);
  save();render();if(api)api.apply(k);
 });
-window.VZ={state:st,CAR_BY,DES_BY,FIN_BY,RM,
+window.VZ={state:st,CAR_BY,DES_BY,FIN_BY,RM,t:k=>T[st.lang][k],
  ready(){const l=$('#load');if(l)l.remove()},
  fail(k){const l=$('#load');if(l){l.removeAttribute('data-t');l.textContent=T[st.lang][k]}}};
 render();
@@ -277,6 +282,8 @@ import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {DRACOLoader} from 'three/addons/loaders/DRACOLoader.js';
 
 const VZ=window.VZ,st=VZ.state,stage=document.getElementById('stage');
 let R;
@@ -482,15 +489,38 @@ function setFin(){const f=VZ.FIN_BY[st.fin],ap=(m,[c,me,ro,cc])=>{m.color.set(c)
 function setWheels(){
  wheels.forEach(w=>w.parent&&w.parent.remove(w));wheels=[];
  const tpl=getWheel(st.wheel,st.size);
- for(const [ax,side,steer] of [[car.a1,1,.12],[car.a1,-1,.12],[car.a2,1,0],[car.a2,-1,0]]){const w=tpl.clone();w.position.set(ax,TR,side*(car.W/2-.17));w.rotation.y=(side<0?Math.PI:0)+steer;carG.add(w);wheels.push(w)}
+ const tf=car.tf??car.W/2-.17,tr=car.tr??car.W/2-.17;
+ for(const [ax,side,steer,t] of [[car.a1,1,.12,tf],[car.a1,-1,.12,tf],[car.a2,1,0,tr],[car.a2,-1,0,tr]]){const w=tpl.clone();w.position.set(ax,TR,side*t);w.rotation.y=(side<0?Math.PI:0)+steer;carG.add(w);wheels.push(w)}
 }
-function setCar(){
+let loader=null,carReq=0;
+async function modelCar(c){
+ if(!loader){const d=new DRACOLoader().setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/libs/draco/gltf/');loader=new GLTFLoader().setDRACOLoader(d)}
+ const s=(await loader.loadAsync(c.model)).scene;s.updateMatrixWorld(true);
+ const fw=s.getObjectByName(c.front),rw=s.getObjectByName(c.rear),tyreBox=n=>{let b=null;n.traverse(o=>{if(o.isMesh&&o.material.name===c.tyre)b=new THREE.Box3().setFromObject(o)});return b};
+ const fb=tyreBox(fw),rb=tyreBox(rw);fw.visible=rw.visible=false;
+ s.traverse(o=>{if(!o.isMesh)return;const n=o.material.name;if(n==='paint')o.material=M.paint;else if((c.hideMat||[]).includes(n))o.visible=false});
+ const all=new THREE.Box3();s.traverse(o=>{if(o.isMesh&&o.visible&&!o.material.transparent){const b=new THREE.Box3().setFromObject(o);all.union(b)}});
+ const k=2*TR/(fb.max.y-fb.min.y),zc=(all.min.z+all.max.z)/2,half=b=>k*(Math.max(Math.abs(b.min.x),Math.abs(b.max.x)))-TW/2+.01;
+ const inner=new THREE.Group();inner.add(s);inner.scale.setScalar(k);inner.rotation.y=Math.PI/2;inner.position.set(-k*zc,-k*fb.min.y,0);
+ const g=new THREE.Group();g.add(inner);
+ Object.assign(c,{L:k*(all.max.z-all.min.z),W:k*(all.max.x-all.min.x),a1:k*((fb.min.z+fb.max.z)/2-zc),a2:k*((rb.min.z+rb.max.z)/2-zc),tf:half(fb),tr:half(rb),H:k*(all.max.y-fb.min.y)});
+ return g;
+}
+function busy(on){let b=document.getElementById('busy');if(on&&!b){b=document.createElement('div');b.id='busy';b.className='busy';b.textContent=VZ.t('loadCar');stage.appendChild(b)}else if(!on&&b)b.remove()}
+async function setCar(){
+ const req=++carReq,c=VZ.CAR_BY[st.car];let g=carCache[c.id];
+ if(!g){
+  if(c.model){busy(true);try{g=await modelCar(c)}catch(e){console.error(e);busy(false);if(req===carReq){const fb=CARS0.find(x=>!x.model);if(fb&&car==null){st.car=fb.id;return setCar()}}return}busy(false)}
+  else g=buildCar(c);
+  carCache[c.id]=g;
+ }
+ if(req!==carReq)return false;
  if(carG)scene.remove(carG);
- car=VZ.CAR_BY[st.car];carG=carCache[car.id]||(carCache[car.id]=buildCar(car));scene.add(carG);
- shadow.scale.set(car.L*1.25,car.W*1.9,1);setPaint();setWheels();
+ car=c;carG=g;scene.add(carG);
+ shadow.scale.set(car.L*1.25,car.W*1.9,1);setPaint();setWheels();return true;
 }
 function view(n,instant){
- viewName=n;const tgt=new THREE.Vector3(0,.85,0),dir=new THREE.Vector3();let sx=car.L*1.32,sy=2.5;
+ viewName=n;const tgt=new THREE.Vector3(0,car.H?Math.min(.85,car.H*.5):.85,0),dir=new THREE.Vector3();let sx=car.L*1.32,sy=2.5;
  if(n==='side')dir.set(0,.1,1);
  else if(n==='front'){dir.set(1,.32,1.1);sx=car.L*1.45}
  else if(n==='rear'){dir.set(-1,.32,1.1);sx=car.L*1.45}
@@ -504,13 +534,14 @@ function view(n,instant){
 function size(){const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
 const ro=new ResizeObserver(size);ro.observe(stage);size();
 
-setCar();setFin();view(viewName,true);ctl.autoRotate=st.spin;
+const CARS0=Object.values(VZ.CAR_BY);
+await setCar();setFin();view(viewName,true);ctl.autoRotate=st.spin;
 R.setAnimationLoop(now=>{
  if(tw){const t=Math.min(1,(now-tw.s)/850),e=1-(1-t)**3;cam.position.lerpVectors(tw.p0,tw.p1,e);ctl.target.lerpVectors(tw.t0,tw.t1,e);if(t>=1)tw=null}
  ctl.update();R.render(scene,cam);
 });
 window.__v3={
- apply(k){if(k==='car'){setCar();view(viewName,false)}else if(k==='paint')setPaint();else if(k==='wheel'||k==='size')setWheels();else if(k==='fin')setFin()},
+ apply(k){if(k==='car'){setCar().then(ok=>{if(ok)view(viewName,false)})}else if(k==='paint')setPaint();else if(k==='wheel'||k==='size')setWheels();else if(k==='fin')setFin()},
  view(n){view(n,false)},
  spin(on){ctl.autoRotate=on}
 };
