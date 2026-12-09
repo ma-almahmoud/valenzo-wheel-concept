@@ -105,8 +105,10 @@ div.wh{cursor:default;border-color:transparent;padding:0}
 .wh img,.wh svg{grid-row:span 2;width:64px;height:64px;display:block;border-radius:50%}
 .wh b{font-weight:700;align-self:end}
 .wh span{font-size:14px;color:var(--steel);align-self:start;line-height:1.4}
-.sizes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-.opt{all:unset;box-sizing:border-box;cursor:pointer;border:1px solid var(--rule);border-radius:var(--r);min-height:52px;display:grid;place-items:center;font-size:20px;font-weight:700;background:#fff}
+.sizes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.opt{all:unset;box-sizing:border-box;cursor:pointer;border:1px solid var(--rule);border-radius:var(--r);min-height:60px;display:grid;place-content:center;justify-items:center;gap:2px;padding:6px 8px;font-size:20px;font-weight:700;background:#fff}
+.opt small{font-size:13px;font-weight:500;color:var(--steel)}
+.opt[aria-pressed=true] small{color:#ffffffc7}
 .opt:hover{border-color:var(--bronze2)}
 .opt[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
 .tyre{margin:10px 0 0;font-size:14px;color:var(--steel)}
@@ -267,7 +269,7 @@ dialog.pick{width:100vw;max-width:100vw;max-height:92dvh;margin:auto 0 0;border-
 <script>
 {
 const T={
-en:{cbrand:'Forged wheel builder',tag:'A website concept for Valenzo, not their official site',qlbl:'On Valenzo’s real site, a WhatsApp button would send them this:',changeCar:'Change car',carNote:'Wheels are forged for one car, so start with yours.',pickH:'Choose your car',pickSub:'See the wheels on your car before you order.',close:'Close',cols:n=>n===1?'1 colour':`${n} colours`,fins:n=>n===1?'1 finish':`${n} finishes`,inch:n=>`${n}-inch`,foot:'Concept prototype. Not made or endorsed by Valenzo.',car:'Car',paint:'Car colour',wheel:'Wheel design',fin:'Wheel finish',size:'Rim size',
+en:{cbrand:'Forged wheel builder',tag:'A website concept for Valenzo, not their official site',qlbl:'On Valenzo’s real site, a WhatsApp button would send them this:',changeCar:'Change car',carNote:'Wheels are forged for one car, so start with yours.',pickH:'Choose your car',pickSub:'See the wheels on your car before you order.',close:'Close',cols:n=>n===1?'1 colour':`${n} colours`,fins:n=>n===1?'1 finish':`${n} finishes`,inch:n=>`${n}-inch`,foot:'Concept prototype. Not made or endorsed by Valenzo.',car:'Car',paint:'Car colour',wheel:'Wheel design',fin:'Wheel finish',size:'Rim size',szF:'Factory size',szO:'Factory option',szU:'One inch up',szD:'Same overall tyre diameter as the factory size.',tyF:'front',tyR:'rear',tyres:'Tyres',
 side:'Side',front:'¾ front',rear:'¾ rear',close:'Wheel close-up',spin:'Spin',
 mode3d:'3D',modePh:'Photos',phNone:'Photos aren’t made for this build yet.',phHave:'Photos so far: Porsche 911 GT3 (black or GT silver) with V-02 Strada, BMW 1M (Valencia orange or black) with V-05 Corsa, and BYD Leopard 8 (black or grey) with V-06 Atlas.',phGo:'Show that build',phAI:'AI render',prev:'Previous photo',next:'Next photo',
 ph:['¾ front','Side','¾ rear','Low ¾ front','Front wheel','Rear wheel'],
@@ -279,7 +281,7 @@ a1h:'Made to order',a1p:'Each set is forged and machined for one car: its bolt p
 a2h:'Fitment checked first',a2p:'Send your car’s model and year. Size, offset and tyres are confirmed before forging starts.',
 a3h:'How to order',s1:'Pick the design, finish and size here.',s2:'Send the build on WhatsApp.',s3:'Get your quote and fitment check.',s4:'Pay the deposit. Your wheels are forged and delivered.',
 sample:'Sample text and placeholder design names. Valenzo’s own lead times, prices, warranty and WhatsApp number go here.'},
-ar:{cbrand:'صمّم جنوطك المطروقة',tag:'فكرة موقع لفالينزو، وليس موقعهم الرسمي',qlbl:'في موقع فالينزو الحقيقي، يرسل زر واتساب لهم هذه الرسالة:',changeCar:'غيّر السيارة',carNote:'كل طقم جنوط يُصنع لسيارة واحدة، فابدأ بسيارتك.',pickH:'اختر سيارتك',pickSub:'شاهد الجنوط على سيارتك قبل أن تطلبها.',close:'إغلاق',cols:n=>n===1?'لون واحد':n===2?'لونان':`${n} ألوان`,fins:n=>n===1?'لون جنط واحد':n===2?'لونان للجنط':`${n} ألوان للجنط`,inch:n=>`${n} إنش`,foot:'نموذج تجريبي، ليس من إعداد فالينزو أو باعتماد منها.',car:'السيارة',paint:'لون السيارة',wheel:'تصميم الجنط',fin:'لون الجنط',size:'مقاس الجنط',
+ar:{cbrand:'صمّم جنوطك المطروقة',tag:'فكرة موقع لفالينزو، وليس موقعهم الرسمي',qlbl:'في موقع فالينزو الحقيقي، يرسل زر واتساب لهم هذه الرسالة:',changeCar:'غيّر السيارة',carNote:'كل طقم جنوط يُصنع لسيارة واحدة، فابدأ بسيارتك.',pickH:'اختر سيارتك',pickSub:'شاهد الجنوط على سيارتك قبل أن تطلبها.',close:'إغلاق',cols:n=>n===1?'لون واحد':n===2?'لونان':`${n} ألوان`,fins:n=>n===1?'لون جنط واحد':n===2?'لونان للجنط':`${n} ألوان للجنط`,inch:n=>`${n} إنش`,foot:'نموذج تجريبي، ليس من إعداد فالينزو أو باعتماد منها.',car:'السيارة',paint:'لون السيارة',wheel:'تصميم الجنط',fin:'لون الجنط',size:'مقاس الجنط',szF:'المقاس الأصلي',szO:'خيار من المصنع',szU:'أكبر بإنش واحد',szD:'القطر الكلي للإطار نفسه كما في المقاس الأصلي.',tyF:'أمامي',tyR:'خلفي',tyres:'الإطارات',
 side:'جانبي',front:'أمامي ¾',rear:'خلفي ¾',close:'الجنط عن قرب',spin:'تدوير',
 mode3d:'ثلاثي الأبعاد',modePh:'صور',phNone:'لم تُجهَّز صور لهذا التصميم بعد.',phHave:'الصور المتوفرة حالياً: بورشه 911 GT3 (أسود أو فضي GT) مع جنط V-02 سترادا، وبي إم دبليو 1M (برتقالي أو أسود) مع جنط V-05 كورسا، وبي واي دي ليوبارد 8 (أسود أو رمادي) مع جنط V-06 أطلس.',phGo:'اعرض هذا التصميم',phAI:'صورة بالذكاء الاصطناعي',prev:'الصورة السابقة',next:'الصورة التالية',
 ph:['أمامي ¾','جانبي','خلفي ¾','أمامي ¾ منخفض','الجنط الأمامي','الجنط الخلفي'],
@@ -294,12 +296,12 @@ sample:'نص تجريبي وأسماء تصاميم مؤقتة. توضع هنا 
 };
 const P=(c,m,en,ar)=>({c,m,n:{en,ar}});
 const CARS=[
-{id:'gt3',name:{en:'Porsche 911 GT3',ar:'بورشه ⁦911 GT3⁩'},mk:{en:'Porsche',ar:'بورشه'},md:{en:'911 GT3',ar:'⁦911 GT3⁩'},model:'models/gt3.glb',objfix:true,mats:{material_6:'glass',Translucent_Glass_Gray:'lens',DefaultMaterial_0:'lamp',Color_D02:'drl',material_2:'tail',Color_A16:'tail',material_4:'grille',material_7:'trim',material_3:'trim',Color_009:'trim'},wh:{cy:-29.2,R:36.84,zf:123.09,zr:-123.39,xf:90.1,xr:93.3},
+{id:'gt3',sizes:[{in:20,rear:21,tf:'255/35 ZR20',tr:'315/30 ZR21',n:'szF'},{in:21,rear:22,tf:'255/30 ZR21',tr:'335/25 ZR22',n:'szU',dir:'-21in'}],name:{en:'Porsche 911 GT3',ar:'بورشه ⁦911 GT3⁩'},mk:{en:'Porsche',ar:'بورشه'},md:{en:'911 GT3',ar:'⁦911 GT3⁩'},model:'models/gt3.glb',objfix:true,mats:{material_6:'glass',Translucent_Glass_Gray:'lens',DefaultMaterial_0:'lamp',Color_D02:'drl',material_2:'tail',Color_A16:'tail',material_4:'grille',material_7:'trim',material_3:'trim',Color_009:'trim'},wh:{cy:-29.2,R:36.84,zf:123.09,zr:-123.39,xf:90.1,xr:93.3},
  paints:[P('#f2c200','sol','Racing yellow','أصفر'),P('#b0141c','sol','Guards red','أحمر'),P('#c4c6ca','met','GT silver','فضي GT'),P('#0b0b0d','met','Black','أسود'),P('#1f6fd1','sol','Shark blue','أزرق')]},
-{id:'m1',name:{en:'BMW 1M',ar:'بي إم دبليو 1M'},mk:{en:'BMW',ar:'بي إم دبليو'},md:{en:'1M',ar:'1M'},model:'models/bmw1m.glb',objfix:true,keepN:['paint'],mats:{Color_B05:'glass',front_light0:'lens',rear_light0:'tlens',material_0:'lamp',Color_A03:'silver',black2:'trim',black3:'trim',black:'grille',material:'silver'},wh:{cy:-143.11,R:115.16,zf:539.92,zr:-468.25,xf:339.7,xr:345.1},
+{id:'m1',sizes:[{in:19,tf:'245/35 ZR19',tr:'265/35 ZR19',n:'szF'},{in:20,tf:'245/30 ZR20',tr:'265/30 ZR20',n:'szU',dir:'-20in'}],name:{en:'BMW 1M',ar:'بي إم دبليو 1M'},mk:{en:'BMW',ar:'بي إم دبليو'},md:{en:'1M',ar:'1M'},model:'models/bmw1m.glb',objfix:true,keepN:['paint'],mats:{Color_B05:'glass',front_light0:'lens',rear_light0:'tlens',material_0:'lamp',Color_A03:'silver',black2:'trim',black3:'trim',black:'grille',material:'silver'},wh:{cy:-143.11,R:115.16,zf:539.92,zr:-468.25,xf:339.7,xr:345.1},
  paints:[P('#e0661a','met','Valencia orange','برتقالي'),P('#f1f0ea','sol','Alpine white','أبيض'),P('#0b0b0f','met','Black sapphire','أسود'),P('#5b5e63','met','Space grey','رمادي'),P('#1f3f8f','met','Estoril blue','أزرق')]},
-// Photo-only car (no 3D model yet): SUV rim sizes and tyres.
-{id:'byd',name:{en:'BYD Leopard 8',ar:'بي واي دي ليوبارد 8'},mk:{en:'BYD',ar:'بي واي دي'},md:{en:'Leopard 8',ar:'ليوبارد 8'},photoOnly:true,sizes:[{in:20,t:'275/50 R20',w:138},{in:21,t:'275/45 R21',w:124},{in:22,t:'285/40 R22',w:114}],
+// Photo-only car (no 3D model yet).
+{id:'byd',name:{en:'BYD Leopard 8',ar:'بي واي دي ليوبارد 8'},mk:{en:'BYD',ar:'بي واي دي'},md:{en:'Leopard 8',ar:'ليوبارد 8'},photoOnly:true,sizes:[{in:20,tf:'275/55 R20',n:'szF'},{in:21,tf:'275/50 R21',n:'szO',dir:'-21in'}],
  paints:[P('#0b0b0d','met','Black','أسود'),P('#6c6f73','met','Grey','رمادي')]}
 ];
 const bar=(r1,t1,w1,r2,t2,w2)=>{const A=[r1*Math.cos(t1),r1*Math.sin(t1)],B=[r2*Math.cos(t2),r2*Math.sin(t2)],dx=B[0]-A[0],dy=B[1]-A[1],l=Math.hypot(dx,dy),nx=-dy/l,ny=dx/l;
@@ -326,10 +328,13 @@ const FIN=[
 {id:'gun',n:{en:'Gunmetal',ar:'رصاصي غامق'},s:['#44474d',1,.32,.5],css:'radial-gradient(circle at 35% 30%,#9a9ea6,#43464c 55%,#1c1d21)',ico:'#8a8e96'},
 {id:'twotone',n:{en:'Black, polished lip',ar:'أسود بحافة مصقولة'},s:['#0c0c0f',.5,.14,1],l:['#e4e5e9',1,.1,.6],css:'radial-gradient(circle at 50% 50%,#111114 58%,#e9eaee 60%,#9a9ca2 100%)',ico:'#5b5868'}
 ];
-const SIZES=[{in:19,t:'295/35 R19',w:103},{in:20,t:'305/30 R20',w:92},{in:21,t:'315/25 R21',w:79}];
-const sizesOf=c=>c.sizes||SIZES;
+// Two real sizes per car: the factory size and one more. in = front rim (the size key), rear = rear rim on staggered cars,
+// tf/tr = front/rear tyres (same overall diameter within 1%), dir = photo folder suffix for that size.
+const sizesOf=c=>c.sizes;
+const sizeOf=c=>c.sizes.find(x=>x.in===st.size)||c.sizes[0];
+const rimTxt=s=>s.rear?`${s.in}/${s.rear}`:`${s.in}`;
 const by=a=>Object.fromEntries(a.map(x=>[x.id??x.in,x]));
-const CAR_BY=by(CARS),DES_BY=by(DES),FIN_BY=by(FIN),SIZE_BY=by(SIZES);
+const CAR_BY=by(CARS),DES_BY=by(DES),FIN_BY=by(FIN);
 const KEY='valenzo-cfg-v1';
 const loadSaved=()=>{try{const o=JSON.parse(localStorage.getItem(KEY)||'{}');return o&&typeof o==='object'?o:{}}catch(e){return {}}};
 const sv=loadSaved();
@@ -343,16 +348,16 @@ const icon=d=>{const f=n=>(n*40).toFixed(1);
  const r=(d.rings||[]).map(([a,b])=>`<circle r="${f((a+b)/2)}" fill="none" stroke="currentColor" stroke-width="${f(b-a)}"/>`).join('');
  return `<svg viewBox="-50 -50 100 100" aria-hidden="true"><circle r="49" fill="#050407"/><circle r="42.5" fill="#1d1a26"/><g fill="currentColor">${p}</g>${r}<circle r="42.5" fill="none" stroke="currentColor" stroke-width="2.4"/><circle r="15" fill="currentColor"/><circle r="6.5" fill="#050407"/></svg>`};
 const msg=()=>{const L=st.lang,c=CAR_BY[st.car],d=DES_BY[st.wheel],f=FIN_BY[st.fin],p=c.paints[st.paint];
- return L==='ar'?`مرحباً فالينزو، أرغب بعرض سعر: جنط ${d.code} ${d.name.ar}، ${f.n.ar}، مقاس ${st.size} إنش، لسيارة ${c.name.ar} (${p.n.ar}).`
- :`Hi Valenzo, I’d like a quote: ${d.code} ${d.name.en}, ${f.n.en}, ${st.size}-inch, for a ${c.name.en} (${p.n.en}).`};
+ return L==='ar'?`مرحباً فالينزو، أرغب بعرض سعر: جنط ${d.code} ${d.name.ar}، ${f.n.ar}، ${(s=>s.rear?`مقاس ${s.in} إنش أمامي و${s.rear} إنش خلفي`:`مقاس ${s.in} إنش`)(sizeOf(c))}، لسيارة ${c.name.ar} (${p.n.ar}).`
+ :`Hi Valenzo, I’d like a quote: ${d.code} ${d.name.en}, ${f.n.en}, ${(s=>s.rear?`${s.in}-inch front and ${s.rear}-inch rear`:`${s.in}-inch`)(sizeOf(c))}, for a ${c.name.en} (${p.n.en}).`};
 const VIEWS=['side','front','rear','close'];
-// Rendered photo sets, one per build (car|paint index|wheel|finish). Shots match T[lang].ph labels by order.
+// Rendered photo sets, one per build (car|paint index|wheel|finish|front rim inch). Shots match T[lang].ph labels by order.
 // PHOTO_ONLY: the 3D view is switched off for now (its code stays below; set this to false to bring it back).
 const PHOTO_ONLY=true;
 const SHOTS=['1-front34','2-side','3-rear34','4-low34','5-wheel-front','6-wheel-rear'];
 const PH={};
 for(const [car,pi,pn,wh,fins] of [['gt3',3,'black','strada',['silver','bronze']],['gt3',2,'silver','strada',['silver','bronze']],['m1',0,'orange','corsa',['bronze','gun']],['m1',2,'black','corsa',['bronze','gun']],['byd',0,'black','atlas',['bronze','black']],['byd',1,'grey','atlas',['bronze','black']]])
- for(const f of fins)PH[`${car}|${pi}|${wh}|${f}`]={dir:`photos/${car}-${pn}-${wh}-${f}/`,shots:SHOTS};
+ for(const f of fins)for(const z of CAR_BY[car].sizes)PH[`${car}|${pi}|${wh}|${f}|${z.in}`]={dir:`photos/${car}-${pn}-${wh}-${f}${z.dir||''}/`,shots:SHOTS};
 // What each car offers while only photos are shown: paint indexes, then wheel → finishes.
 const OFFER={gt3:{paints:[3,2],wheels:{strada:['silver','bronze']}},m1:{paints:[0,2],wheels:{corsa:['bronze','gun']}},byd:{paints:[0,1],wheels:{atlas:['bronze','black']}}};
 const fit=()=>{if(PHOTO_ONLY){const o=OFFER[st.car]||OFFER.gt3;if(!OFFER[st.car])st.car='gt3';
@@ -360,10 +365,10 @@ const fit=()=>{if(PHOTO_ONLY){const o=OFFER[st.car]||OFFER.gt3;if(!OFFER[st.car]
  if(!o.wheels[st.wheel])st.wheel=Object.keys(o.wheels)[0];
  if(!o.wheels[st.wheel].includes(st.fin))st.fin=o.wheels[st.wheel][0]}
  else if(CAR_BY[st.car].photoOnly)st.car='gt3';
- const zs=sizesOf(CAR_BY[st.car]);if(!zs.some(x=>x.in===st.size))st.size=zs[Math.min(1,zs.length-1)].in};
+ const zs=sizesOf(CAR_BY[st.car]);if(!zs.some(x=>x.in===st.size))st.size=zs[0].in};
 const PH_DEFAULT={car:'gt3',paint:3,wheel:'strada',fin:'silver',size:20};
 st.mode=PHOTO_ONLY?'photo':'3d';st.phI=0;st.chosen=!!sv.car;fit();
-const phSet=()=>PH[`${st.car}|${st.paint}|${st.wheel}|${st.fin}`];
+const phSet=()=>PH[`${st.car}|${st.paint}|${st.wheel}|${st.fin}|${st.size}`];
 function renderPhoto(){
  const t=T[st.lang],c=CAR_BY[st.car],on=st.mode==='photo',ph=$('#ph');
  $('#stage').classList.toggle('photo',on);
@@ -383,7 +388,7 @@ function renderPhoto(){
  ph.addEventListener('keydown',e=>{if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;e.preventDefault();const fwd=(e.key==='ArrowRight')!==(st.lang==='ar');st.phI+=fwd?1:-1;render()});
 }
 // The photo set a car opens on in the car picker (its first offered build).
-const firstSet=id=>{const o=OFFER[id];if(!o)return null;const w=Object.keys(o.wheels)[0];return PH[`${id}|${o.paints[0]}|${w}|${o.wheels[w][0]}`]};
+const firstSet=id=>{const o=OFFER[id];if(!o)return null;const w=Object.keys(o.wheels)[0];return PH[`${id}|${o.paints[0]}|${w}|${o.wheels[w][0]}|${CAR_BY[id].sizes[0].in}`]};
 function renderPicker(){
  const L=st.lang,t=T[L],list=CARS.filter(x=>PHOTO_ONLY||!x.photoOnly).sort((a,b)=>a.mk.en.localeCompare(b.mk.en));
  $('#makes').innerHTML=`<div class="models">${list.map(x=>{const set=firstSet(x.id),o=OFFER[x.id];
@@ -391,7 +396,7 @@ function renderPicker(){
    return `<button class="car" data-k="car" data-v="${x.id}" aria-pressed="${st.chosen&&x.id===st.car}">${set?`<img src="${set.dir}1-front34-t.jpg" srcset="${set.dir}1-front34-t.jpg 240w, ${set.dir}1-front34.jpg 1440w" sizes="(max-width:600px) 140px, 280px" alt="" loading="lazy">`:''}<span class="mk">${x.mk[L]}</span><b>${x.md[L]}</b><span>${sub}</span></button>`}).join('')}</div>`;
 }
 function render(){
- const L=st.lang,t=T[L],c=CAR_BY[st.car],d=DES_BY[st.wheel],f=FIN_BY[st.fin],s=sizesOf(c).find(x=>x.in===st.size)||sizesOf(c)[0],p=c.paints[st.paint];
+ const L=st.lang,t=T[L],c=CAR_BY[st.car],d=DES_BY[st.wheel],f=FIN_BY[st.fin],s=sizeOf(c),p=c.paints[st.paint];
  const h=document.documentElement;h.lang=L;h.dir=L==='ar'?'rtl':'ltr';
  document.querySelectorAll('[data-t]').forEach(e=>{if(t[e.dataset.t]!==undefined)e.textContent=t[e.dataset.t]});
  document.querySelectorAll('[data-t-aria]').forEach(e=>e.setAttribute('aria-label',t[e.dataset.tAria]));
@@ -399,9 +404,10 @@ function render(){
  document.title=L==='ar'?`${t.cbrand}: ${c.name.ar}`:`${t.cbrand}: ${c.name.en}`;
  $('#carName').textContent=c.name[L];
  $('#title').textContent=`${d.code} ${d.name[L]}`;
- $('#spec').textContent=L==='ar'?`${f.n.ar}، ${t.inch(s.in)}`:`${f.n.en}, ${t.inch(s.in)}`;
- const ty='⁨'+s.t.replace(' ',' ')+'⁩';
- $('#tyre').textContent=L==='ar'?`إطارات ${ty}، ارتفاع الجدار ${s.w} ملم`:`${ty} tyres, ${s.w} mm sidewall`;
+ $('#spec').textContent=L==='ar'?`${f.n.ar}، ${t.inch(rimTxt(s))}`:`${f.n.en}, ${t.inch(rimTxt(s))}`;
+ const ty=x=>'⁨'+x.replace(' ',' ')+'⁩';
+ const tl=s.tr?(L==='ar'?`${t.tyres}: ${ty(s.tf)} ${t.tyF}، ${ty(s.tr)} ${t.tyR}.`:`${t.tyres}: ${ty(s.tf)} ${t.tyF}, ${ty(s.tr)} ${t.tyR}.`):`${t.tyres}: ${ty(s.tf)}.`;
+ $('#tyre').textContent=s.n==='szF'?tl:`${tl} ${t.szD}`;
  const modeSw=PHOTO_ONLY?'':`<span class="mode" role="group"><button class="chip" data-k="mode" data-v="3d" aria-pressed="${st.mode==='3d'}">${t.mode3d}</button><button class="chip" data-k="mode" data-v="photo" aria-pressed="${st.mode==='photo'}">${t.modePh}</button></span>`;
  const set=phSet();
  $('#views').innerHTML=modeSw+(st.mode==='3d'
@@ -417,10 +423,10 @@ function render(){
   return one?`<div class="wh">${inner}</div>`:`<button class="wh" data-k="wheel" data-v="${x.id}" aria-pressed="${x.id===st.wheel}">${inner}</button>`}).join('');
  $('#fins').innerHTML=FIN.filter(x=>!off||off.wheels[st.wheel].includes(x.id)).map(x=>`<button class="dot" data-k="fin" data-v="${x.id}" aria-pressed="${x.id===st.fin}" aria-label="${x.n[L]}" title="${x.n[L]}"><i style="background:${x.css}"></i></button>`).join('');
  $('#vFin').textContent=f.n[L];
- $('#sizes').innerHTML=sizesOf(c).map(x=>`<button class="opt" data-k="size" data-v="${x.in}" aria-pressed="${x.in===st.size}" aria-label="${t.inch(x.in)}">${x.in}″</button>`).join('');
- $('#vSize').textContent=t.inch(s.in);
+ $('#sizes').innerHTML=sizesOf(c).map(x=>`<button class="opt" data-k="size" data-v="${x.in}" aria-pressed="${x.in===st.size}" aria-label="${t.inch(rimTxt(x))}, ${t[x.n]}"><span>${x.rear?`${x.in}″/${x.rear}″`:`${x.in}″`}</span><small>${t[x.n]}</small></button>`).join('');
+ $('#vSize').textContent=t.inch(rimTxt(s));
  $('#msg').textContent=msg();
- $('#barTxt').textContent=L==='ar'?`${d.code}، ${f.n.ar}، ${s.in}″`:`${d.code}, ${f.n.en}, ${s.in}″`;
+ $('#barTxt').textContent=L==='ar'?`${d.code}، ${f.n.ar}، ${rimTxt(s).replace('/','″/')}″`:`${d.code}, ${f.n.en}, ${rimTxt(s).replace('/','″/')}″`;
 }
 const dlg=$('#pick');
 document.addEventListener('click',e=>{
