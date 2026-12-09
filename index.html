@@ -118,6 +118,8 @@ div.wh{cursor:default;border-color:transparent;padding:0}
 .btn{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 20px;border-radius:var(--r);font-weight:600;text-align:center}
 .wa{background:var(--bronze);color:#fff}
 .wa:hover{background:#744822}
+.lnk{all:unset;cursor:pointer;justify-self:center;font-size:14px;color:var(--steel);text-decoration:underline;text-underline-offset:3px;padding:4px 8px}
+.lnk:hover{color:var(--ink)}
 .ghost{border:1px solid #ffffff55;color:#fff}
 
 /* car picker */
@@ -158,7 +160,7 @@ footer .cr a{color:inherit}
 .left{position:relative;top:0}
 .stage{height:52svh;max-height:480px;min-height:300px}
 .cols{grid-template-columns:minmax(0,1fr);gap:20px}
-.send .btn{display:none}
+.send .btn,.send .lnk{display:none}
 .bar{display:flex;position:fixed;inset-inline:0;bottom:0;z-index:5;gap:12px;align-items:center;justify-content:space-between;padding:10px max(4vw,16px) calc(10px + env(safe-area-inset-bottom,0px));background:#f6f7f8f2;border-top:1px solid var(--rule);backdrop-filter:blur(8px)}
 .bar span{font-size:14px;font-weight:600}
 .bar .btn{min-height:46px;flex:none}
@@ -232,9 +234,10 @@ dialog.pick{width:100vw;max-width:100vw;max-height:92dvh;margin:auto 0 0;border-
       <section class="row"><h2><span data-t="fin">Wheel finish</span><b id="vFin"></b></h2><div class="sw" id="fins"></div></section>
       <section class="row"><h2><span data-t="size">Rim size</span><b id="vSize"></b></h2><div class="sizes" id="sizes"></div><p class="tyre" id="tyre"></p></section>
       <section class="send">
-        <p class="ql" data-t="qlbl">On Valenzo’s real site, a WhatsApp button would send them this:</p>
+        <p class="ql" data-t="qlbl">The button opens WhatsApp with this message to Valenzo:</p>
         <p class="msg" id="msg"></p>
-        <button class="btn wa" data-k="copy" id="copy" data-t="copy">Copy build</button>
+        <a class="btn wa js-wa" href="https://wa.me/" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.5-.3Z"/></svg><span data-t="quote">Get a quote on WhatsApp</span></a>
+        <button class="lnk" data-k="copy" id="copy" data-t="copy">Copy build</button>
       </section>
     </div>
   </div>
@@ -257,7 +260,7 @@ dialog.pick{width:100vw;max-width:100vw;max-height:92dvh;margin:auto 0 0;border-
 </footer>
 
 </div>
-<div class="bar"><span id="barTxt"></span><button class="btn wa" data-k="copy" data-t="copy">Copy build</button></div>
+<div class="bar"><span id="barTxt"></span><a class="btn wa js-wa" href="https://wa.me/" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.5-.3Z"/></svg><span data-t="quoteS">Get a quote</span></a></div>
 
 <dialog class="pick" id="pick" aria-labelledby="pickH">
   <div class="ph2">
@@ -269,7 +272,7 @@ dialog.pick{width:100vw;max-width:100vw;max-height:92dvh;margin:auto 0 0;border-
 <script>
 {
 const T={
-en:{cbrand:'Forged wheel builder',tag:'A website concept for Valenzo, not their official site',qlbl:'On Valenzo’s real site, a WhatsApp button would send them this:',changeCar:'Change car',carNote:'Wheels are forged for one car, so start with yours.',pickH:'Choose your car',pickSub:'See the wheels on your car before you order.',close:'Close',cols:n=>n===1?'1 colour':`${n} colours`,fins:n=>n===1?'1 finish':`${n} finishes`,inch:n=>`${n}-inch`,foot:'Concept prototype. Not made or endorsed by Valenzo.',car:'Car',paint:'Car colour',wheel:'Wheel design',fin:'Wheel finish',size:'Rim size',szF:'Factory size',szO:'Factory option',szU:'One inch up',szD:'Same overall tyre diameter as the factory size.',tyF:'front',tyR:'rear',tyres:'Tyres',
+en:{cbrand:'Forged wheel builder',tag:'A website concept for Valenzo, not their official site',qlbl:'The button opens WhatsApp with this message to Valenzo:',changeCar:'Change car',carNote:'Wheels are forged for one car, so start with yours.',pickH:'Choose your car',pickSub:'See the wheels on your car before you order.',close:'Close',cols:n=>n===1?'1 colour':`${n} colours`,fins:n=>n===1?'1 finish':`${n} finishes`,inch:n=>`${n}-inch`,foot:'Concept prototype. Not made or endorsed by Valenzo.',car:'Car',paint:'Car colour',wheel:'Wheel design',fin:'Wheel finish',size:'Rim size',szF:'Factory size',szO:'Factory option',szU:'One inch up',szD:'Same overall tyre diameter as the factory size.',tyF:'front',tyR:'rear',tyres:'Tyres',
 side:'Side',front:'¾ front',rear:'¾ rear',close:'Wheel close-up',spin:'Spin',
 mode3d:'3D',modePh:'Photos',phNone:'Photos aren’t made for this build yet.',phHave:'Photos so far: Porsche 911 GT3 (black or GT silver) with V-02 Strada, BMW 1M (Valencia orange or black) with V-05 Corsa, and BYD Leopard 8 (black or grey) with V-06 Atlas.',phGo:'Show that build',phAI:'AI render',prev:'Previous photo',next:'Next photo',
 ph:['¾ front','Side','¾ rear','Low ¾ front','Front wheel','Rear wheel'],
@@ -281,7 +284,7 @@ a1h:'Made to order',a1p:'Each set is forged and machined for one car: its bolt p
 a2h:'Fitment checked first',a2p:'Send your car’s model and year. Size, offset and tyres are confirmed before forging starts.',
 a3h:'How to order',s1:'Pick the design, finish and size here.',s2:'Send the build on WhatsApp.',s3:'Get your quote and fitment check.',s4:'Pay the deposit. Your wheels are forged and delivered.',
 sample:'Sample text and placeholder design names. Valenzo’s own lead times, prices, warranty and WhatsApp number go here.'},
-ar:{cbrand:'صمّم جنوطك المطروقة',tag:'فكرة موقع لفالينزو، وليس موقعهم الرسمي',qlbl:'في موقع فالينزو الحقيقي، يرسل زر واتساب لهم هذه الرسالة:',changeCar:'غيّر السيارة',carNote:'كل طقم جنوط يُصنع لسيارة واحدة، فابدأ بسيارتك.',pickH:'اختر سيارتك',pickSub:'شاهد الجنوط على سيارتك قبل أن تطلبها.',close:'إغلاق',cols:n=>n===1?'لون واحد':n===2?'لونان':`${n} ألوان`,fins:n=>n===1?'لون جنط واحد':n===2?'لونان للجنط':`${n} ألوان للجنط`,inch:n=>`${n} إنش`,foot:'نموذج تجريبي، ليس من إعداد فالينزو أو باعتماد منها.',car:'السيارة',paint:'لون السيارة',wheel:'تصميم الجنط',fin:'لون الجنط',size:'مقاس الجنط',szF:'المقاس الأصلي',szO:'خيار من المصنع',szU:'أكبر بإنش واحد',szD:'القطر الكلي للإطار نفسه كما في المقاس الأصلي.',tyF:'أمامي',tyR:'خلفي',tyres:'الإطارات',
+ar:{cbrand:'صمّم جنوطك المطروقة',tag:'فكرة موقع لفالينزو، وليس موقعهم الرسمي',qlbl:'يفتح الزر واتساب بهذه الرسالة إلى فالينزو:',changeCar:'غيّر السيارة',carNote:'كل طقم جنوط يُصنع لسيارة واحدة، فابدأ بسيارتك.',pickH:'اختر سيارتك',pickSub:'شاهد الجنوط على سيارتك قبل أن تطلبها.',close:'إغلاق',cols:n=>n===1?'لون واحد':n===2?'لونان':`${n} ألوان`,fins:n=>n===1?'لون جنط واحد':n===2?'لونان للجنط':`${n} ألوان للجنط`,inch:n=>`${n} إنش`,foot:'نموذج تجريبي، ليس من إعداد فالينزو أو باعتماد منها.',car:'السيارة',paint:'لون السيارة',wheel:'تصميم الجنط',fin:'لون الجنط',size:'مقاس الجنط',szF:'المقاس الأصلي',szO:'خيار من المصنع',szU:'أكبر بإنش واحد',szD:'القطر الكلي للإطار نفسه كما في المقاس الأصلي.',tyF:'أمامي',tyR:'خلفي',tyres:'الإطارات',
 side:'جانبي',front:'أمامي ¾',rear:'خلفي ¾',close:'الجنط عن قرب',spin:'تدوير',
 mode3d:'ثلاثي الأبعاد',modePh:'صور',phNone:'لم تُجهَّز صور لهذا التصميم بعد.',phHave:'الصور المتوفرة حالياً: بورشه 911 GT3 (أسود أو فضي GT) مع جنط V-02 سترادا، وبي إم دبليو 1M (برتقالي أو أسود) مع جنط V-05 كورسا، وبي واي دي ليوبارد 8 (أسود أو رمادي) مع جنط V-06 أطلس.',phGo:'اعرض هذا التصميم',phAI:'صورة بالذكاء الاصطناعي',prev:'الصورة السابقة',next:'الصورة التالية',
 ph:['أمامي ¾','جانبي','خلفي ¾','أمامي ¾ منخفض','الجنط الأمامي','الجنط الخلفي'],
@@ -335,6 +338,8 @@ const sizeOf=c=>c.sizes.find(x=>x.in===st.size)||c.sizes[0];
 const rimTxt=s=>s.rear?`${s.in}/${s.rear}`:`${s.in}`;
 const by=a=>Object.fromEntries(a.map(x=>[x.id??x.in,x]));
 const CAR_BY=by(CARS),DES_BY=by(DES),FIN_BY=by(FIN);
+// Valenzo's WhatsApp number: international format, digits only (e.g. 974XXXXXXXX). Empty = WhatsApp asks which chat.
+const WA_NUMBER='97450006006';
 const KEY='valenzo-cfg-v1';
 const loadSaved=()=>{try{const o=JSON.parse(localStorage.getItem(KEY)||'{}');return o&&typeof o==='object'?o:{}}catch(e){return {}}};
 const sv=loadSaved();
@@ -426,6 +431,7 @@ function render(){
  $('#sizes').innerHTML=sizesOf(c).map(x=>`<button class="opt" data-k="size" data-v="${x.in}" aria-pressed="${x.in===st.size}" aria-label="${t.inch(rimTxt(x))}, ${t[x.n]}"><span>${x.rear?`${x.in}″/${x.rear}″`:`${x.in}″`}</span><small>${t[x.n]}</small></button>`).join('');
  $('#vSize').textContent=t.inch(rimTxt(s));
  $('#msg').textContent=msg();
+ const wa=`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg())}`;document.querySelectorAll('.js-wa').forEach(a=>a.href=wa);
  $('#barTxt').textContent=L==='ar'?`${d.code}، ${f.n.ar}، ${rimTxt(s).replace('/','″/')}″`:`${d.code}, ${f.n.en}, ${rimTxt(s).replace('/','″/')}″`;
 }
 const dlg=$('#pick');
